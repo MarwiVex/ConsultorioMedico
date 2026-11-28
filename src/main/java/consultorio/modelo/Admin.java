@@ -21,6 +21,4 @@ public class Admin extends Usuario{
     public String getRutaFxml() {
         return "/fxml/admin/adminMenu.fxml";
     }
-
-
 }

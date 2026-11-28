@@ -162,4 +162,21 @@ public class UsuarioAdmon {
         }
         return nombres;
     }
+
+    public Boolean actualizarPerfil(Usuario usuario) {
+        String sql = String.format(
+                "UPDATE usuarios SET nombre = '%s', telefono = '%s', correo = '%s' WHERE id = %d;",
+                usuario.getNombre(), usuario.getTelefono(), usuario.getCorreo(), usuario.getId()
+        );
+        return conexion.ejecutarInstruccion(sql);
+    }
+
+    public Boolean cambiarContrasenia(int id, String nuevaContrasenia) {
+        String sql = String.format(
+                "UPDATE usuarios SET password_hash = '%s' WHERE id = %d;",
+                nuevaContrasenia, id
+        );
+        return conexion.ejecutarInstruccion(sql);
+    }
+
 }

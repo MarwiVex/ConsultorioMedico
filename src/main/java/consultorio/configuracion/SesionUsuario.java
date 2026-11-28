@@ -24,9 +24,8 @@ public class SesionUsuario {
     public Usuario getUsuarioLogueado() {
         return usuarioLogueado;
     }
+
     public void cerrarSesion() {
         this.usuarioLogueado = null;
     }
-
-
 }
