@@ -52,26 +52,22 @@ public class PacienteAdmon {
         return conexion.ejecutarInstruccion(sql);
     }
 
-    public LinkedList<Paciente> buscarPacientes(String criterio) {
-        LinkedList<Paciente> pacientes = new LinkedList<>();
-        //usar %%s%% para consulta que busque en cualquier parte de atributo el crtiterio, para manadar un %criterio% a la consulta
-        String consulta = String.format("SELECT * FROM pacientes WHERE nombre LIKE '%%%s%%' OR telefono LIKE '%%%s%%' OR id LIKE '%%%s%%';", criterio, criterio, criterio);
+    public Paciente obtenerPacientePorId(int id) {
+        String consulta = String.format("SELECT * FROM pacientes WHERE id = %d;", id);
         try {
             ResultSet resultado = conexion.ejecutarConsulta(consulta);
-            while (resultado.next()) {
-                Integer id = resultado.getInt("id");
+            if (resultado.next()) {
                 String nombre = resultado.getString("nombre");
                 String telefono = resultado.getString("telefono");
                 String correo = resultado.getString("correo");
                 LocalDate fechaNacimiento = LocalDate.parse(resultado.getString("fecha_nacimiento"));
                 LocalDate fechaRegistro = LocalDate.parse(resultado.getString("fecha_registro"));
                 Sexo sexo = Sexo.values()[resultado.getInt("sexo") - 1];
-                Paciente paciente = new Paciente(id, nombre, telefono, correo, fechaNacimiento, fechaRegistro, sexo);
-                pacientes.add(paciente);
+                return new Paciente(id, nombre, telefono, correo, fechaNacimiento, fechaRegistro, sexo);
             }
         } catch (SQLException e) {
             System.err.println(e.getMessage());
         }
-        return pacientes;
+        return null;
     }
 }

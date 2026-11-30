@@ -67,4 +67,9 @@ public class Paciente extends Persona{
     public void setSexo(Sexo sexo) {
         this.sexo = sexo;
     }
+
+    @Override
+    public String toString() {
+        return String.format("%s (ID: %s)", nombre, id);
+    }
 }

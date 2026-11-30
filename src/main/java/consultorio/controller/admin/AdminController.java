@@ -1,12 +1,7 @@
 package consultorio.controller.admin;
 
-import consultorio.configuracion.SesionUsuario;
 import consultorio.configuracion.Ventanas;
-import consultorio.modelo.Asistente;
-import consultorio.modelo.Especialidad;
 import javafx.event.ActionEvent;
-import javafx.scene.Node;
-import javafx.stage.Stage;
 
 public class AdminController {
     public void clicEspecialidades(ActionEvent actionEvent) {
@@ -22,6 +17,10 @@ public class AdminController {
     }
 
     public void clickReportes(ActionEvent actionEvent) {
+    }
+
+    public void clicPerfil(ActionEvent actionEvent) {
+        Ventanas.abrirVentanaModal("/fxml/perfilUsuario.fxml", "Mi Perfil");
     }
 
     public void clickCerrarSesion(ActionEvent actionEvent) {

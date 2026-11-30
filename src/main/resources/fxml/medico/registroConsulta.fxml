@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="640.0" prefWidth="880.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="consultorio.controller.medico.RegistroConsultaController">
+   <children>
+      <Label layoutX="25.0" layoutY="14.0" text="Registro de Consulta Médica">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="25.0" layoutY="55.0" text="Cita ID:" />
+      <TextField fx:id="textFieldCitaID" editable="false" layoutX="80.0" layoutY="50.0" prefHeight="30.0" prefWidth="90.0" promptText="ID de cita" />
+      <Label layoutX="195.0" layoutY="55.0" text="Paciente:" />
+      <TextField fx:id="textFieldPaciente" editable="false" layoutX="260.0" layoutY="50.0" prefHeight="30.0" prefWidth="380.0" promptText="Nombre del paciente" />
+      <Label layoutX="665.0" layoutY="55.0" text="Fecha:" />
+      <DatePicker fx:id="datePickerFecha" layoutX="715.0" layoutY="50.0" prefHeight="30.0" prefWidth="140.0" promptText="Fecha" />
+      <Label layoutX="25.0" layoutY="95.0" text="Síntomas:" />
+      <TextArea fx:id="textAreaSintomas" layoutX="110.0" layoutY="90.0" prefHeight="55.0" prefWidth="320.0" promptText="Descripción de los síntomas" />
+      <Label layoutX="450.0" layoutY="95.0" text="Diagnóstico:" />
+      <TextArea fx:id="textAreaDiagnostico" layoutX="535.0" layoutY="90.0" prefHeight="55.0" prefWidth="320.0" promptText="Diagnóstico médico" />
+      <Label layoutX="25.0" layoutY="155.0" text="Tratamiento:" />
+      <TextArea fx:id="textAreaTratamiento" layoutX="110.0" layoutY="155.0" prefHeight="55.0" prefWidth="320.0" promptText="Plan de tratamiento" />
+      <Label layoutX="450.0" layoutY="155.0" text="Observaciones:" />
+      <TextField fx:id="textFieldObservaciones" layoutX="535.0" layoutY="155.0" prefHeight="30.0" prefWidth="320.0" promptText="Observaciones adicionales" />
+      <Label layoutX="25.0" layoutY="225.0" text="Prescripción de Medicamentos">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="25.0" layoutY="255.0" text="Medicamento:" />
+      <ComboBox fx:id="comboBoxMedicamento" layoutX="120.0" layoutY="250.0" prefHeight="30.0" prefWidth="200.0" promptText="Seleccionar medicamento" />
+      <Label layoutX="335.0" layoutY="255.0" text="Dosis:" />
+      <TextField fx:id="textFieldDosis" layoutX="380.0" layoutY="250.0" prefHeight="30.0" prefWidth="140.0" promptText="ej. 500 mg" />
+      <Label layoutX="535.0" layoutY="255.0" text="Frecuencia:" />
+      <TextField fx:id="textFieldFrecuencia" layoutX="605.0" layoutY="250.0" prefHeight="30.0" prefWidth="140.0" promptText="ej. Cada 8 horas" />
+      <Label layoutX="25.0" layoutY="295.0" text="Duración:" />
+      <TextField fx:id="textFieldDuracion" layoutX="120.0" layoutY="290.0" prefHeight="30.0" prefWidth="140.0" promptText="ej. 7 días" />
+      <Label layoutX="275.0" layoutY="295.0" text="Indicaciones:" />
+      <TextField fx:id="textFieldIndicaciones" layoutX="360.0" layoutY="290.0" prefHeight="30.0" prefWidth="310.0" promptText="Indicaciones médicas" />
+      <Button layoutX="685.0" layoutY="290.0" mnemonicParsing="false" onAction="#clicAgregarPrescripcion" prefHeight="30.0" prefWidth="80.0" text="Agregar" />
+      <Button layoutX="775.0" layoutY="290.0" mnemonicParsing="false" onAction="#clicEliminarPrescripcion" prefHeight="30.0" prefWidth="80.0" text="Eliminar" />
+      <TableView fx:id="tableViewPrescripciones" layoutX="25.0" layoutY="335.0" onMouseClicked="#clicTablaPrescripciones" prefHeight="230.0" prefWidth="830.0" />
+      <ButtonBar layoutX="25.0" layoutY="580.0" prefHeight="40.0" prefWidth="830.0">
+         <buttons>
+            <Button mnemonicParsing="false" onAction="#clicGuardarConsulta" text="Guardar Consulta" />
+            <Button mnemonicParsing="false" onAction="#clicImprimirReceta" text="Imprimir Receta" />
+            <Button mnemonicParsing="false" onAction="#clicLimpiar" text="Limpiar" />
+         </buttons>
+      </ButtonBar>
+   </children>
+</AnchorPane>

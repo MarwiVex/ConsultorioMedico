@@ -77,7 +77,7 @@ public class GestionMedicosController implements Initializable {
         } else {
             comboBoxEstado.getSelectionModel().select("Inactivo");
         }
-        for(Especialidad especialidad : especialidades){
+        for(Especialidad especialidad : comboBoxEspecialidad.getItems()){
             if(especialidad.getId() == medico.getEspecialidadID()){
                 comboBoxEspecialidad.getSelectionModel().select(especialidad);
                 break;
@@ -163,8 +163,11 @@ public class GestionMedicosController implements Initializable {
             @Override
             public ObservableValue<String> call(TableColumn.CellDataFeatures<Medico, String> param) {
                 Integer especialidadID = ((Medico) param.getValue()).getEspecialidadID();
-                String especialidad = especialidadAdmon.obtenerNombrePorId(especialidadID);
-                return new SimpleStringProperty(especialidad);
+                String especialidadNombre = especialidadAdmon.obtenerNombrePorId(especialidadID);
+                if(especialidadNombre!=null){
+                    return new SimpleStringProperty(especialidadNombre);
+                }
+                return new SimpleStringProperty("-");
             }
         });
 

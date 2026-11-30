@@ -46,6 +46,7 @@
             <Button mnemonicParsing="false" onAction="#clicModificar" text="Modificar" />
             <Button mnemonicParsing="false" onAction="#clicRegistrarLlegada" text="Registrar Llegada" />
             <Button mnemonicParsing="false" onAction="#clicCancelar" text="Cancelar Cita" />
+            <Button mnemonicParsing="false" onAction="#clicReporteAgenda" text="Imprimir Agenda" />
             <Button mnemonicParsing="false" onAction="#clicLimpiar" text="Limpiar" />
          </buttons>
       </ButtonBar>

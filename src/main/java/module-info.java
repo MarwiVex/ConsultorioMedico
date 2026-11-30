@@ -3,6 +3,8 @@ module com.example.consultoriomedico {
     requires javafx.fxml;
     requires java.sql;
     requires atlantafx.base;
+    requires java.desktop;
+    requires jasperreports;
 
     opens consultorio to javafx.fxml, javafx.graphics;
     exports consultorio;
@@ -29,4 +31,7 @@ module com.example.consultoriomedico {
 
     exports consultorio.controller.asistente;
     opens consultorio.controller.asistente to javafx.fxml;
+
+    exports consultorio.controller.medico;
+    opens consultorio.controller.medico to javafx.fxml;
 }

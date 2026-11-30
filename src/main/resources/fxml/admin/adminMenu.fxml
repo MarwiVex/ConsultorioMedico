@@ -24,6 +24,7 @@
             <Button layoutX="40.0" layoutY="150.0" mnemonicParsing="false" onAction="#clicMedicos" prefHeight="36.0" prefWidth="170.0" text="Médicos" />
             <Button layoutX="40.0" layoutY="200.0" mnemonicParsing="false" onAction="#clickAsistentes" prefHeight="36.0" prefWidth="170.0" text="Asistentes" />
             <Button layoutX="40.0" layoutY="250.0" mnemonicParsing="false" onAction="#clickReportes" prefHeight="36.0" prefWidth="170.0" text="Reportes" />
+            <Button layoutX="40.0" layoutY="300.0" mnemonicParsing="false" onAction="#clicPerfil" prefHeight="36.0" prefWidth="170.0" text="Mi Perfil" />
             <Button layoutX="40.0" layoutY="360.0" mnemonicParsing="false" onAction="#clickCerrarSesion" prefHeight="36.0" prefWidth="170.0" text="Cerrar Sesión" />
          </children>
       </Pane>

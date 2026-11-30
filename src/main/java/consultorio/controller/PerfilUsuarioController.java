@@ -1,12 +1,16 @@
 package consultorio.controller;
 
+import consultorio.admon.EspecialidadAdmon;
 import consultorio.admon.UsuarioAdmon;
 import consultorio.configuracion.SesionUsuario;
 import consultorio.configuracion.Ventanas;
+import consultorio.modelo.Medico;
 import consultorio.modelo.Usuario;
+import consultorio.modelo.enums.Rol;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
@@ -25,6 +29,10 @@ public class PerfilUsuarioController implements Initializable {
     @FXML
     private TextField textFieldCorreo;
     @FXML
+    private Label labelEspecialidad;
+    @FXML
+    private TextField textFieldEspecialidad;
+    @FXML
     private PasswordField passwordFieldActual;
     @FXML
     private PasswordField passwordFieldNueva;
@@ -35,16 +43,10 @@ public class PerfilUsuarioController implements Initializable {
     private Usuario usuarioActual;
     private UsuarioAdmon usuarioAdmon;
 
-    PerfilUsuarioController(){
+    public PerfilUsuarioController(){
         sesionActual = SesionUsuario.getInstance();
         usuarioActual = sesionActual.getUsuarioLogueado();
         usuarioAdmon = new UsuarioAdmon();
-
-        textFieldNombre.setText(usuarioActual.getNombre());
-        textFieldTelefono.setText(usuarioActual.getTelefono());
-        textFieldCorreo.setText(usuarioActual.getCorreo());
-        textFieldID.setText(String.valueOf(usuarioActual.getId()));
-        textFieldUsuario.setText(usuarioActual.getUsername());
     }
 
     public void clicGuardarDatos(ActionEvent event) {
@@ -58,15 +60,36 @@ public class PerfilUsuarioController implements Initializable {
     }
 
     public void clicCambiarContrasenia(ActionEvent event) {
-        if(passwordFieldConfirmar.getText().equals(passwordFieldNueva.getText()) && passwordFieldActual.getText().equals(usuarioActual.getContrasena())){
-            if(Ventanas.mostrarConfirmacion("Confirmar para cambiar contrasña")){
-                usuarioActual.setContrasena(passwordFieldNueva.getText());
-                usuarioAdmon.cambiarContrasenia(Integer.valueOf(textFieldID.getId()), passwordFieldNueva.getText());
-            }
-        }
+        if(passwordFieldConfirmar.getText().equals(passwordFieldNueva.getText())){
+            if(passwordFieldActual.getText().equals(usuarioActual.getContrasena())){
+                if(Ventanas.mostrarConfirmacion("Confirmar para cambiar contraseña")){
+                    usuarioActual.setContrasena(passwordFieldNueva.getText());
+                    usuarioAdmon.cambiarContrasenia(Integer.valueOf(textFieldID.getText()), passwordFieldNueva.getText());
+
+                    passwordFieldActual.clear();
+                    passwordFieldConfirmar.clear();
+                    passwordFieldNueva.clear();
+                }
+            }else{Ventanas.mostrarError("Contraseña actual no coincide");}
+        }else{Ventanas.mostrarError("Contraseñas no coinciden");}
     }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        textFieldNombre.setText(usuarioActual.getNombre());
+        textFieldTelefono.setText(usuarioActual.getTelefono());
+        textFieldCorreo.setText(usuarioActual.getCorreo());
+        textFieldID.setText(String.valueOf(usuarioActual.getId()));
+        textFieldUsuario.setText(usuarioActual.getUsername());
+
+        labelEspecialidad.setVisible(false);
+        textFieldEspecialidad.setVisible(false);
+        if(usuarioActual.getRol().equals(Rol.MEDICO)){
+            labelEspecialidad.setVisible(true);
+            textFieldEspecialidad.setVisible(true);
+            EspecialidadAdmon especialidadAdmon = new EspecialidadAdmon();
+            Medico medico = (Medico) usuarioActual;
+            textFieldEspecialidad.setText(especialidadAdmon.obtenerNombrePorId(medico.getEspecialidadID()));
+        }
     }
 }

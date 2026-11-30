@@ -57,7 +57,6 @@ public class GestionEspecialidadesController implements Initializable {
             comboBoxEstado.getSelectionModel().select("Inactivo");
         }
 
-
         LinkedList<String> nombres = new LinkedList<>();
         nombres = usuarioAdmon.obtenerNombresMedicosPorEspecialidad(especialidad.getId());
         listViewMedicos.getItems().setAll(nombres);

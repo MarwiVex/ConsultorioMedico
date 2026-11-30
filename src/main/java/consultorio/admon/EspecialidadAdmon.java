@@ -23,6 +23,20 @@ public class EspecialidadAdmon {
         return "Sin especialidad";
     }
 
+    public Especialidad obtenerEspecialidadPorId(int id) {
+        String consulta = String.format("SELECT * FROM especialidades WHERE id = %d;", id);
+        try {
+            ResultSet resultado = conexion.ejecutarConsulta(consulta);
+            if (resultado.next()) {
+                boolean activo = resultado.getInt("activo") == 1;
+                return new Especialidad(resultado.getInt("id"), resultado.getString("nombre"), resultado.getString("descripcion"), activo);
+            }
+        } catch (SQLException e) {
+            System.err.println(e.getMessage());
+        }
+        return null;
+    }
+
     public LinkedList<Especialidad> obtenerEspecialidadesActivas() {
         LinkedList<Especialidad> especialidades = new LinkedList<>();
         String consulta = "SELECT * FROM especialidades WHERE activo = 1;";

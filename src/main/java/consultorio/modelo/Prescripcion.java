@@ -2,14 +2,14 @@ package consultorio.modelo;
 
 public class Prescripcion {
     private Integer id;
-    private Consulta consultaID;
-    private Medicamento medicamentoID;
+    private Integer consultaID;
+    private Integer medicamentoID;
     private String dosis;
     private String frecuencia;
     private String duracion;
     private String indicaciones;
 
-    public Prescripcion(Integer id, Consulta consultaID, Medicamento medicamentoID, String dosis, String frecuencia, String duracion, String indicaciones) {
+    public Prescripcion(Integer id, Integer consultaID, Integer medicamentoID, String dosis, String frecuencia, String duracion, String indicaciones) {
         this.id = id;
         this.consultaID = consultaID;
         this.medicamentoID = medicamentoID;
@@ -19,14 +19,14 @@ public class Prescripcion {
         this.indicaciones = indicaciones;
     }
 
-    public Prescripcion(Medicamento medicamentoID, String dosis, String frecuencia, String duracion) {
+    public Prescripcion(Integer medicamentoID, String dosis, String frecuencia, String duracion) {
         this.medicamentoID = medicamentoID;
         this.dosis = dosis;
         this.frecuencia = frecuencia;
         this.duracion = duracion;
     }
 
-    public Prescripcion(Medicamento medicamentoID, String dosis, String frecuencia, String duracion, String indicaciones) {
+    public Prescripcion(Integer medicamentoID, String dosis, String frecuencia, String duracion, String indicaciones) {
         this.medicamentoID = medicamentoID;
         this.dosis = dosis;
         this.frecuencia = frecuencia;
@@ -42,11 +42,11 @@ public class Prescripcion {
         this.id = id;
     }
 
-    public Medicamento getMedicamentoID() {
+    public Integer getMedicamentoID() {
         return medicamentoID;
     }
 
-    public void setMedicamentoID(Medicamento medicamentoID) {
+    public void setMedicamentoID(Integer medicamentoID) {
         this.medicamentoID = medicamentoID;
     }
 
@@ -82,11 +82,11 @@ public class Prescripcion {
         this.frecuencia = frecuencia;
     }
 
-    public Consulta getConsultaID() {
+    public Integer getConsultaID() {
         return consultaID;
     }
 
-    public void setConsultaID(Consulta consultaID) {
+    public void setConsultaID(Integer consultaID) {
         this.consultaID = consultaID;
     }
 }

@@ -5,9 +5,9 @@ import java.util.LinkedList;
 
 public class Consulta {
     private Integer id;
-    private Paciente pacienteID;
-    private Medico medicoID;
-    private Cita citaID;
+    private Integer pacienteID;
+    private Integer medicoID;
+    private Integer citaID;
     private LocalDate fecha;
     private String sintomas;
     private String diagnostico;
@@ -16,7 +16,7 @@ public class Consulta {
     //tabla hija
     private LinkedList<Prescripcion> prescripciones;
 
-    public Consulta(Integer id, Paciente pacienteID, Medico medicoID, Cita citaID, LocalDate fecha, String diagnostico, String observaciones, String tratamiento, String sintomas) {
+    public Consulta(Integer id, Integer pacienteID, Integer medicoID, Integer citaID, LocalDate fecha, String diagnostico, String observaciones, String tratamiento, String sintomas) {
         this.id = id;
         this.pacienteID = pacienteID;
         this.medicoID = medicoID;
@@ -29,7 +29,7 @@ public class Consulta {
         this.prescripciones = new LinkedList<>();
     }
 
-    public Consulta(Paciente pacienteID, Medico medicoID, Cita citaID, String diagnostico, String sintomas, String observaciones, String tratamiento) {
+    public Consulta(Integer pacienteID, Integer medicoID, Integer citaID, String diagnostico, String sintomas, String observaciones, String tratamiento) {
         this.pacienteID = pacienteID;
         this.medicoID = medicoID;
         this.citaID = citaID;
@@ -41,7 +41,7 @@ public class Consulta {
         this.prescripciones = new LinkedList<>();
     }
 
-    public Consulta(Paciente pacienteID, Medico medicoID, Cita citaID, String diagnostico) {
+    public Consulta(Integer pacienteID, Integer medicoID, Integer citaID, String diagnostico) {
         this.pacienteID = pacienteID;
         this.medicoID = medicoID;
         this.citaID = citaID;
@@ -58,11 +58,11 @@ public class Consulta {
         this.id = id;
     }
 
-    public Paciente getPacienteID() {
+    public Integer getPacienteID() {
         return pacienteID;
     }
 
-    public void setPacienteID(Paciente pacienteID) {
+    public void setPacienteID(Integer pacienteID) {
         this.pacienteID = pacienteID;
     }
 
@@ -106,19 +106,19 @@ public class Consulta {
         this.fecha = fecha;
     }
 
-    public Medico getMedicoID() {
+    public Integer getMedicoID() {
         return medicoID;
     }
 
-    public void setMedicoID(Medico medicoID) {
+    public void setMedicoID(Integer medicoID) {
         this.medicoID = medicoID;
     }
 
-    public Cita getCitaID() {
+    public Integer getCitaID() {
         return citaID;
     }
 
-    public void setCitaID(Cita citaID) {
+    public void setCitaID(Integer citaID) {
         this.citaID = citaID;
     }
 

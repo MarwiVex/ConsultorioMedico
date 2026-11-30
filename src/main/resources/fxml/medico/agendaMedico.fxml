@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="480.0" prefWidth="820.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="consultorio.controller.medico.AgendaMedicoController">
+   <children>
+      <Label layoutX="25.0" layoutY="14.0" text="Agenda de Citas del Médico">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="25.0" layoutY="55.0" text="Fecha:" />
+      <DatePicker fx:id="datePickerFecha" layoutX="75.0" layoutY="50.0" prefHeight="30.0" prefWidth="140.0" promptText="Fecha" />
+      <ComboBox fx:id="comboBoxPeriodo" layoutX="230.0" layoutY="50.0" prefHeight="30.0" prefWidth="130.0" promptText="Día / Semana" />
+      <ComboBox fx:id="comboBoxEstado" layoutX="375.0" layoutY="50.0" prefHeight="30.0" prefWidth="140.0" promptText="Estado" />
+      <Label layoutX="25.0" layoutY="95.0" text="Buscar Paciente:" />
+      <TextField fx:id="textFieldBuscarPaciente" layoutX="135.0" layoutY="90.0" prefHeight="30.0" prefWidth="250.0" promptText="Nombre o ID del paciente" />
+      <Button layoutX="400.0" layoutY="90.0" mnemonicParsing="false" onAction="#clicFiltrar" prefHeight="30.0" prefWidth="90.0" text="Filtrar" />
+      <Button layoutX="505.0" layoutY="90.0" mnemonicParsing="false" onAction="#clicVerTodas" prefHeight="30.0" prefWidth="90.0" text="Ver Todas" />
+      <Button layoutX="610.0" layoutY="90.0" mnemonicParsing="false" onAction="#clicLimpiar" prefHeight="30.0" prefWidth="110.0" text="Limpiar Filtros" />
+      <TableView fx:id="tableViewCitas" layoutX="25.0" layoutY="135.0" prefHeight="280.0" prefWidth="770.0" />
+      <ButtonBar layoutX="25.0" layoutY="425.0" prefHeight="40.0" prefWidth="770.0">
+         <buttons>
+            <Button mnemonicParsing="false" onAction="#clicAtenderCita" text="Atender Cita" />
+            <Button mnemonicParsing="false" onAction="#clicReporteAgenda" text="Imprimir Agenda" />
+            <Button mnemonicParsing="false" onAction="#clicLimpiar" text="Limpiar" />
+         </buttons>
+      </ButtonBar>
+   </children>
+</AnchorPane>

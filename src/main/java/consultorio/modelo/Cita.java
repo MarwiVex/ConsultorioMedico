@@ -2,58 +2,41 @@ package consultorio.modelo;
 
 import consultorio.modelo.enums.EstadoCita;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 
 public class Cita {
     private Integer id;
-    private Paciente pacienteID;
-    private Medico medicoID;
-    private LocalDate fecha;
-    private LocalTime hora;
+    private Integer pacienteID;
+    private Integer medicoID;
+    private Integer asistenteID;
+    private LocalDateTime fechaHora;
     private EstadoCita estado;
-    //Se pide en el SQL
-    private Asistente asistenteID;
     private String observaciones;
-    /*
-    CREATE TABLE IF NOT EXISTS citas (
-    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
-    paciente_id         INTEGER NOT NULL,
-    medico_id           INTEGER NOT NULL,
-    asistente_id        INTEGER NOT NULL,
-    fecha_hora          TEXT NOT NULL,
-    estado              INTEGER NOT NULL DEFAULT 1,
-    observaciones       TEXT,
-     */
 
-
-    public Cita(Integer id, Paciente pacienteID, Asistente asistenteID, String observaciones, EstadoCita estado, LocalDate fecha, LocalTime hora, Medico medicoID) {
+    public Cita(Integer id, Integer pacienteID, Integer medicoID, Integer asistenteID, LocalDateTime fechaHora, EstadoCita estado, String observaciones) {
         this.id = id;
         this.pacienteID = pacienteID;
-        this.asistenteID = asistenteID;
-        this.observaciones = observaciones;
-        this.estado = estado;
-        this.fecha = fecha;
-        this.hora = hora;
         this.medicoID = medicoID;
+        this.asistenteID = asistenteID;
+        this.fechaHora = fechaHora;
+        this.estado = estado;
+        this.observaciones = observaciones;
     }
 
-    public Cita(Paciente pacienteID, Medico medicoID, Asistente asistenteID, LocalDate fecha, LocalTime hora) {
+    public Cita(Integer pacienteID, Integer medicoID, Integer asistenteID, LocalDateTime fechaHora, String observaciones) {
         this.pacienteID = pacienteID;
         this.medicoID = medicoID;
         this.asistenteID = asistenteID;
-        this.fecha = fecha;
-        this.hora = hora;
+        this.fechaHora = fechaHora;
+        this.observaciones = observaciones;
         this.estado = EstadoCita.PROGRAMADA;
     }
 
-    public Cita(Paciente pacienteID, Medico medicoID, Asistente asistenteID, LocalDate fecha, LocalTime hora, String observaciones) {
+    public Cita(Integer pacienteID, Integer medicoID, Integer asistenteID, LocalDateTime fechaHora) {
         this.pacienteID = pacienteID;
         this.medicoID = medicoID;
         this.asistenteID = asistenteID;
-        this.fecha = fecha;
-        this.hora = hora;
-        this.observaciones = observaciones;
+        this.fechaHora = fechaHora;
         this.estado = EstadoCita.PROGRAMADA;
     }
 
@@ -65,36 +48,36 @@ public class Cita {
         this.id = id;
     }
 
-    public Paciente getPacienteID() {
+    public Integer getPacienteID() {
         return pacienteID;
     }
 
-    public void setPacienteID(Paciente pacienteID) {
+    public void setPacienteID(Integer pacienteID) {
         this.pacienteID = pacienteID;
     }
 
-    public Medico getMedicoID() {
+    public Integer getMedicoID() {
         return medicoID;
     }
 
-    public void setMedicoID(Medico medicoID) {
+    public void setMedicoID(Integer medicoID) {
         this.medicoID = medicoID;
     }
 
-    public LocalDate getFecha() {
-        return fecha;
+    public Integer getAsistenteID() {
+        return asistenteID;
     }
 
-    public void setFecha(LocalDate fecha) {
-        this.fecha = fecha;
+    public void setAsistenteID(Integer asistenteID) {
+        this.asistenteID = asistenteID;
     }
 
-    public LocalTime getHora() {
-        return hora;
+    public LocalDateTime getFechaHora() {
+        return fechaHora;
     }
 
-    public void setHora(LocalTime hora) {
-        this.hora = hora;
+    public void setFechaHora(LocalDateTime fechaHora) {
+        this.fechaHora = fechaHora;
     }
 
     public EstadoCita getEstado() {
@@ -111,13 +94,5 @@ public class Cita {
 
     public void setObservaciones(String observaciones) {
         this.observaciones = observaciones;
-    }
-
-    public Asistente getAsistenteID() {
-        return asistenteID;
-    }
-
-    public void setAsistenteID(Asistente asistenteID) {
-        this.asistenteID = asistenteID;
     }
 }

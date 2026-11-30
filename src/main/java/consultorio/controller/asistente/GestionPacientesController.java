@@ -107,14 +107,21 @@ public class GestionPacientesController implements Initializable {
     }
 
     public void clicBuscar(ActionEvent event) {
-        LinkedList<Paciente> pacientes = new LinkedList<>();
-        pacientes = pacienteAdmon.buscarPacientes(textFieldBuscar.getText());
+        LinkedList<Paciente> pacientes = pacienteAdmon.obtenerPacientes();
+        LinkedList<Paciente> pacientesFiltro = new LinkedList<>();
+        String criterio = textFieldBuscar.getText().toLowerCase();
 
-        if (pacientes.isEmpty()) {
+        for(Paciente paciente : pacientes){
+            if(paciente.getNombre().toLowerCase().contains(criterio) || paciente.getTelefono().toLowerCase().contains(criterio) || String.valueOf(paciente.getId()).contains(criterio)){
+                pacientesFiltro.add(paciente);
+            }
+        }
+
+        if (pacientesFiltro.isEmpty()) {
             Ventanas.mostrarInfo("No se encontraron pacientes con ese criterio");
             return;
         }
-        tableViewPacientes.getItems().setAll(pacientes);
+        tableViewPacientes.getItems().setAll(pacientesFiltro);
     }
 
     public void clicLimpiar(ActionEvent event) {

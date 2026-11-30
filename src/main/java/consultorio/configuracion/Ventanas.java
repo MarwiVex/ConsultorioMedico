@@ -12,7 +12,6 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.Optional;
 
-//toda esta clase esta vibecodeada jajajaja
 public class Ventanas {
     public static void cambiarContenidoVentana(Stage stage, String rutaFxml, String titulo) {
         try {
@@ -68,7 +67,8 @@ public class Ventanas {
 
     public static void cerrarSesion(ActionEvent actionEvent) {
         if (Ventanas.mostrarConfirmacion("Confirmar cierre de sesion")) {
-            SesionUsuario.getInstance().cerrarSesion();
+            SesionUsuario sesionUsuario = SesionUsuario.getInstance();
+            sesionUsuario.cerrarSesion();
             Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
             Ventanas.cambiarContenidoVentana(stage, "/fxml/login.fxml", "Iniciar Sesión");
         }
