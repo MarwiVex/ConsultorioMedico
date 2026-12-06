@@ -12,7 +12,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <javafx.version>21.0.6</javafx.version>
-        <jasper.version>6.21.3</jasper.version>
+        <jasper.version>7.0.1</jasper.version>
         <sqlite.version>3.46.1.3</sqlite.version>
         <junit.version>5.12.1</junit.version>
     </properties>
@@ -37,10 +37,15 @@
             <version>${sqlite.version}</version>
         </dependency>
 
-        <!-- JasperReports (Generación y compilación de .jrxml) -->
+        <!-- JasperReports 7 -->
         <dependency>
             <groupId>net.sf.jasperreports</groupId>
             <artifactId>jasperreports</artifactId>
+            <version>${jasper.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports-pdf</artifactId>
             <version>${jasper.version}</version>
         </dependency>
 

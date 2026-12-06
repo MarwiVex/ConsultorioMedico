@@ -7,6 +7,7 @@ import consultorio.configuracion.Ventanas;
 import consultorio.modelo.Consulta;
 import consultorio.modelo.Paciente;
 import consultorio.modelo.Prescripcion;
+import consultorio.servicios.Reporte;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -16,7 +17,9 @@ import javafx.scene.input.MouseEvent;
 
 import java.net.URL;
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 public class HistorialClinicoController implements Initializable {
@@ -121,6 +124,12 @@ public class HistorialClinicoController implements Initializable {
     }
 
     public void clicImprimirHistorial(ActionEvent event) {
+        if (!textFieldID.getText().isEmpty()) {
+            int pacienteId = Integer.parseInt(textFieldID.getText());
+            Map<String, Object> parametros = new HashMap<>();
+            parametros.put("paciente_id", pacienteId);
+            Reporte.generarReporte("src/main/resources/reportes/historial_clinico.jasper", parametros);
+        }else{Ventanas.mostrarError("seleccionar un paciente primero");}
     }
 
     public void clicImprimirReceta(ActionEvent event) {

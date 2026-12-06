@@ -4,7 +4,7 @@ module com.example.consultoriomedico {
     requires java.sql;
     requires atlantafx.base;
     requires java.desktop;
-    requires jasperreports;
+    requires net.sf.jasperreports.core;
 
     opens consultorio to javafx.fxml, javafx.graphics;
     exports consultorio;

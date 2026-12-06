@@ -17,6 +17,7 @@ public class AdminController {
     }
 
     public void clickReportes(ActionEvent actionEvent) {
+        Ventanas.abrirVentanaModal("/fxml/admin/reporteConsultas.fxml", "Reporte de Consultas");
     }
 
     public void clicPerfil(ActionEvent actionEvent) {

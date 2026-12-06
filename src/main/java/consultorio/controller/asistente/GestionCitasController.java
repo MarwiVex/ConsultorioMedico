@@ -12,6 +12,7 @@ import consultorio.modelo.Cita;
 import consultorio.modelo.Medico;
 import consultorio.modelo.Paciente;
 import consultorio.modelo.enums.EstadoCita;
+import consultorio.servicios.Reporte;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
@@ -30,7 +31,9 @@ import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 public class GestionCitasController implements Initializable {
@@ -248,6 +251,11 @@ public class GestionCitasController implements Initializable {
     }
 
     public void clicReporteAgenda(ActionEvent event) {
+        String fecha = datePickerFiltroFecha.getValue() != null ? datePickerFiltroFecha.getValue().toString() : LocalDate.now().toString();
+        Map<String, Object> parametros = new HashMap<>();
+        parametros.put("fecha", fecha);
+        parametros.put("medico_id", 0);
+        Reporte.generarReporte("src/main/resources/reportes/agenda_diaria.jasper", parametros);
     }
 
     public void clicLimpiar(ActionEvent event) {

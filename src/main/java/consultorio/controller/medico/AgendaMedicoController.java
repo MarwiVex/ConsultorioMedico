@@ -6,6 +6,7 @@ import consultorio.configuracion.SesionUsuario;
 import consultorio.configuracion.Ventanas;
 import consultorio.modelo.Cita;
 import consultorio.modelo.enums.EstadoCita;
+import consultorio.servicios.Reporte;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
@@ -24,7 +25,9 @@ import javafx.util.Callback;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 public class AgendaMedicoController implements Initializable {
@@ -128,6 +131,11 @@ public class AgendaMedicoController implements Initializable {
     }
 
     public void clicReporteAgenda(ActionEvent event) {
+        String fecha = datePickerFecha.getValue() != null ? datePickerFecha.getValue().toString() : LocalDate.now().toString();
+        Map<String, Object> parametros = new HashMap<>();
+        parametros.put("fecha", fecha);
+        parametros.put("medico_id", sesionUsuario.getUsuarioLogueado().getId());
+        Reporte.generarReporte("src/main/resources/reportes/agenda_diaria.jasper", parametros);
     }
 
     @Override
