@@ -10,48 +10,48 @@
 
 <AnchorPane prefHeight="465.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="consultorio.controller.PerfilUsuarioController">
    <children>
-      <Label layoutX="30.0" layoutY="14.0" text="Mi Perfil">
+      <Label layoutX="30.0" layoutY="14.0" text="%comun.miPerfil">
          <font>
             <Font name="System Bold" size="18.0" />
          </font>
       </Label>
       <Pane layoutX="30.0" layoutY="50.0" prefHeight="200.0" prefWidth="540.0" style="-fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8;">
          <children>
-            <Label layoutX="15.0" layoutY="10.0" text="Datos Personales y de Contacto">
+            <Label layoutX="15.0" layoutY="10.0" text="%perfil.datosPersonales">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>
             </Label>
-            <Label layoutX="15.0" layoutY="45.0" text="ID:" />
+            <Label layoutX="15.0" layoutY="45.0" text="%comun.id" />
             <TextField fx:id="textFieldID" disable="true" editable="false" layoutX="90.0" layoutY="40.0" prefHeight="30.0" prefWidth="160.0" />
-            <Label layoutX="280.0" layoutY="45.0" text="Usuario:" />
+            <Label layoutX="280.0" layoutY="45.0" text="%comun.usuario" />
             <TextField fx:id="textFieldUsuario" disable="true" editable="false" layoutX="355.0" layoutY="40.0" prefHeight="30.0" prefWidth="165.0" />
-            <Label layoutX="15.0" layoutY="85.0" text="Nombre:" />
-            <TextField fx:id="textFieldNombre" layoutX="90.0" layoutY="80.0" prefHeight="30.0" prefWidth="430.0" promptText="Nombre completo" />
-            <Label layoutX="15.0" layoutY="125.0" text="Teléfono:" />
-            <TextField fx:id="textFieldTelefono" layoutX="90.0" layoutY="120.0" prefHeight="30.0" prefWidth="160.0" promptText="Teléfono" />
-            <Label layoutX="280.0" layoutY="125.0" text="Correo:" />
-            <TextField fx:id="textFieldCorreo" layoutX="355.0" layoutY="120.0" prefHeight="30.0" prefWidth="165.0" promptText="Correo electrónico" />
-            <Label fx:id="labelEspecialidad" layoutX="15.0" layoutY="165.0" text="Especialidad:" />
-            <TextField fx:id="textFieldEspecialidad" disable="true" editable="false" layoutX="90.0" layoutY="160.0" prefHeight="30.0" prefWidth="430.0" promptText="Especialidad médica" />
+            <Label layoutX="15.0" layoutY="85.0" text="%comun.nombre" />
+            <TextField fx:id="textFieldNombre" layoutX="90.0" layoutY="80.0" prefHeight="30.0" prefWidth="430.0" promptText="%comun.nombreCompleto.prompt" />
+            <Label layoutX="15.0" layoutY="125.0" text="%comun.telefono" />
+            <TextField fx:id="textFieldTelefono" layoutX="90.0" layoutY="120.0" prefHeight="30.0" prefWidth="160.0" promptText="%comun.telefono.prompt" />
+            <Label layoutX="280.0" layoutY="125.0" text="%comun.correo" />
+            <TextField fx:id="textFieldCorreo" layoutX="355.0" layoutY="120.0" prefHeight="30.0" prefWidth="165.0" promptText="%comun.correo.prompt" />
+            <Label fx:id="labelEspecialidad" layoutX="15.0" layoutY="165.0" text="%comun.especialidad" />
+            <TextField fx:id="textFieldEspecialidad" disable="true" editable="false" layoutX="90.0" layoutY="160.0" prefHeight="30.0" prefWidth="430.0" promptText="%perfil.especialidad.prompt" />
          </children>
       </Pane>
-      <Button layoutX="430.0" layoutY="260.0" mnemonicParsing="false" onAction="#clicGuardarDatos" prefHeight="32.0" prefWidth="140.0" text="Guardar Datos" />
+      <Button layoutX="430.0" layoutY="260.0" mnemonicParsing="false" onAction="#clicGuardarDatos" prefHeight="32.0" prefWidth="140.0" text="%perfil.guardarDatos" />
       <Pane layoutX="30.0" layoutY="305.0" prefHeight="105.0" prefWidth="540.0" style="-fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8;">
          <children>
-            <Label layoutX="15.0" layoutY="10.0" text="Cambiar Contraseña">
+            <Label layoutX="15.0" layoutY="10.0" text="%perfil.cambiarContrasena">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>
             </Label>
-            <Label layoutX="15.0" layoutY="40.0" text="Actual:" />
-            <PasswordField fx:id="passwordFieldActual" layoutX="70.0" layoutY="35.0" prefHeight="30.0" prefWidth="100.0" promptText="Actual" />
-            <Label layoutX="185.0" layoutY="40.0" text="Nueva:" />
-            <PasswordField fx:id="passwordFieldNueva" layoutX="235.0" layoutY="35.0" prefHeight="30.0" prefWidth="110.0" promptText="Nueva" />
-            <Label layoutX="360.0" layoutY="40.0" text="Confirmar:" />
-            <PasswordField fx:id="passwordFieldConfirmar" layoutX="430.0" layoutY="35.0" prefHeight="30.0" prefWidth="95.0" promptText="Confirmar" />
+            <Label layoutX="15.0" layoutY="40.0" text="%perfil.actual" />
+            <PasswordField fx:id="passwordFieldActual" layoutX="70.0" layoutY="35.0" prefHeight="30.0" prefWidth="100.0" promptText="%perfil.actual.prompt" />
+            <Label layoutX="185.0" layoutY="40.0" text="%perfil.nueva" />
+            <PasswordField fx:id="passwordFieldNueva" layoutX="235.0" layoutY="35.0" prefHeight="30.0" prefWidth="110.0" promptText="%perfil.nueva.prompt" />
+            <Label layoutX="360.0" layoutY="40.0" text="%perfil.confirmar" />
+            <PasswordField fx:id="passwordFieldConfirmar" layoutX="430.0" layoutY="35.0" prefHeight="30.0" prefWidth="95.0" promptText="%perfil.confirmar.prompt" />
          </children>
       </Pane>
-      <Button layoutX="400.0" layoutY="420.0" mnemonicParsing="false" onAction="#clicCambiarContrasenia" prefHeight="32.0" prefWidth="170.0" text="Actualizar Contraseña" />
+      <Button layoutX="400.0" layoutY="420.0" mnemonicParsing="false" onAction="#clicCambiarContrasenia" prefHeight="32.0" prefWidth="170.0" text="%perfil.actualizarContrasena" />
    </children>
 </AnchorPane>

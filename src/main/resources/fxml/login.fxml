@@ -21,20 +21,20 @@
             </ImageView>
          </children>
       </Pane>
-      <Label layoutX="300.0" layoutY="50.0" text="Bienvenido" textFill="#1e293b">
+      <Label layoutX="300.0" layoutY="50.0" text="%login.titulo" textFill="#1e293b">
          <font>
             <Font name="System Bold" size="24.0" />
          </font>
       </Label>
-      <Label layoutX="300.0" layoutY="85.0" text="Ingresar credenciales para acceder">
+      <Label layoutX="300.0" layoutY="85.0" text="%login.subtitulo">
          <font>
             <Font size="13.0" />
          </font>
       </Label>
-      <Label layoutX="300.0" layoutY="130.0" text="Usuario:" />
-      <TextField fx:id="textFieldUsuario" layoutX="300.0" layoutY="152.0" prefHeight="35.0" prefWidth="295.0" promptText="Ingresa tu nombre de usuario" />
-      <Label layoutX="300.0" layoutY="202.0" text="Contraseña:" />
-      <PasswordField fx:id="textFieldContrasenia" layoutX="300.0" layoutY="224.0" prefHeight="35.0" prefWidth="295.0" promptText="Ingresa tu contraseña" />
-      <Button alignment="CENTER" defaultButton="true" layoutX="300.0" layoutY="290.0" mnemonicParsing="false" onAction="#clicLogin" prefHeight="38.0" prefWidth="295.0" text="Iniciar Sesión" textAlignment="CENTER" />
+      <Label layoutX="300.0" layoutY="130.0" text="%comun.usuario" />
+      <TextField fx:id="textFieldUsuario" layoutX="300.0" layoutY="152.0" prefHeight="35.0" prefWidth="295.0" promptText="%login.usuario.prompt" />
+      <Label layoutX="300.0" layoutY="202.0" text="%comun.contrasena" />
+      <PasswordField fx:id="textFieldContrasenia" layoutX="300.0" layoutY="224.0" prefHeight="35.0" prefWidth="295.0" promptText="%login.contrasena.prompt" />
+      <Button alignment="CENTER" defaultButton="true" layoutX="300.0" layoutY="290.0" mnemonicParsing="false" onAction="#clicLogin" prefHeight="38.0" prefWidth="295.0" text="%login.iniciarSesion" textAlignment="CENTER" />
    </children>
 </AnchorPane>

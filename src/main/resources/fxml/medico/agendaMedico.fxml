@@ -10,28 +10,32 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="480.0" prefWidth="820.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="consultorio.controller.medico.AgendaMedicoController">
+<AnchorPane prefHeight="630.0" prefWidth="880.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="consultorio.controller.medico.AgendaMedicoController">
    <children>
-      <Label layoutX="25.0" layoutY="14.0" text="Agenda de Citas del Médico">
+      <Label layoutX="25.0" layoutY="14.0" text="%agendaMedico.titulo">
          <font>
             <Font name="System Bold" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="25.0" layoutY="55.0" text="Fecha:" />
-      <DatePicker fx:id="datePickerFecha" layoutX="75.0" layoutY="50.0" prefHeight="30.0" prefWidth="140.0" promptText="Fecha" />
-      <ComboBox fx:id="comboBoxPeriodo" layoutX="230.0" layoutY="50.0" prefHeight="30.0" prefWidth="130.0" promptText="Día / Semana" />
-      <ComboBox fx:id="comboBoxEstado" layoutX="375.0" layoutY="50.0" prefHeight="30.0" prefWidth="140.0" promptText="Estado" />
-      <Label layoutX="25.0" layoutY="95.0" text="Buscar Paciente:" />
-      <TextField fx:id="textFieldBuscarPaciente" layoutX="135.0" layoutY="90.0" prefHeight="30.0" prefWidth="250.0" promptText="Nombre o ID del paciente" />
-      <Button layoutX="400.0" layoutY="90.0" mnemonicParsing="false" onAction="#clicFiltrar" prefHeight="30.0" prefWidth="90.0" text="Filtrar" />
-      <Button layoutX="505.0" layoutY="90.0" mnemonicParsing="false" onAction="#clicVerTodas" prefHeight="30.0" prefWidth="90.0" text="Ver Todas" />
-      <Button layoutX="610.0" layoutY="90.0" mnemonicParsing="false" onAction="#clicLimpiar" prefHeight="30.0" prefWidth="110.0" text="Limpiar Filtros" />
-      <TableView fx:id="tableViewCitas" layoutX="25.0" layoutY="135.0" prefHeight="280.0" prefWidth="770.0" />
-      <ButtonBar layoutX="25.0" layoutY="425.0" prefHeight="40.0" prefWidth="770.0">
+      <Label layoutX="25.0" layoutY="55.0" text="%comun.fecha" />
+      <DatePicker fx:id="datePickerFecha" layoutX="80.0" layoutY="50.0" prefHeight="30.0" prefWidth="170.0" promptText="%comun.fecha.prompt" />
+      <ComboBox fx:id="comboBoxPeriodo" layoutX="265.0" layoutY="50.0" prefHeight="30.0" prefWidth="160.0" promptText="%comun.diaSemana" />
+      <ComboBox fx:id="comboBoxEstado" layoutX="440.0" layoutY="50.0" prefHeight="30.0" prefWidth="170.0" promptText="%comun.estado.prompt" />
+      <Label layoutX="25.0" layoutY="95.0" text="%agendaMedico.buscarPaciente" />
+      <TextField fx:id="textFieldBuscarPaciente" layoutX="140.0" layoutY="90.0" prefHeight="30.0" prefWidth="345.0" promptText="%agendaMedico.buscarPaciente.prompt" />
+      <Button layoutX="500.0" layoutY="90.0" mnemonicParsing="false" onAction="#clicFiltrar" prefHeight="30.0" prefWidth="105.0" text="%comun.filtrar" />
+      <Button layoutX="620.0" layoutY="90.0" mnemonicParsing="false" onAction="#clicVerTodas" prefHeight="30.0" prefWidth="105.0" text="%comun.verTodas" />
+      <Button layoutX="740.0" layoutY="90.0" mnemonicParsing="false" onAction="#clicLimpiar" prefHeight="30.0" prefWidth="115.0" text="%agendaMedico.limpiarFiltros" />
+      <TableView fx:id="tableViewCitas" layoutX="25.0" layoutY="135.0" prefHeight="415.0" prefWidth="830.0">
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+      <ButtonBar layoutX="25.0" layoutY="570.0" prefHeight="40.0" prefWidth="830.0">
          <buttons>
-            <Button mnemonicParsing="false" onAction="#clicAtenderCita" text="Atender Cita" />
-            <Button mnemonicParsing="false" onAction="#clicReporteAgenda" text="Imprimir Agenda" />
-            <Button mnemonicParsing="false" onAction="#clicLimpiar" text="Limpiar" />
+            <Button mnemonicParsing="false" onAction="#clicAtenderCita" text="%agendaMedico.atenderCita" />
+            <Button mnemonicParsing="false" onAction="#clicReporteAgenda" text="%comun.imprimirAgenda" />
+            <Button mnemonicParsing="false" onAction="#clicLimpiar" text="%comun.limpiar" />
          </buttons>
       </ButtonBar>
    </children>

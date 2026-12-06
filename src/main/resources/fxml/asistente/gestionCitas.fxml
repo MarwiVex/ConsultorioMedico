@@ -10,44 +10,48 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="480.0" prefWidth="820.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="consultorio.controller.asistente.GestionCitasController">
+<AnchorPane prefHeight="630.0" prefWidth="880.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="consultorio.controller.asistente.GestionCitasController">
    <children>
-      <Label layoutX="25.0" layoutY="14.0" text="Gestión de Citas y Agenda">
+      <Label layoutX="25.0" layoutY="14.0" text="%citas.titulo">
          <font>
             <Font name="System Bold" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="25.0" layoutY="55.0" text="ID:" />
-      <TextField fx:id="textFieldID" disable="true" editable="false" layoutX="120.0" layoutY="50.0" prefHeight="30.0" prefWidth="160.0" promptText="Automático" />
-      <Label layoutX="25.0" layoutY="95.0" text="Paciente:" />
-      <ComboBox fx:id="comboBoxPaciente" layoutX="120.0" layoutY="90.0" prefHeight="30.0" prefWidth="160.0" promptText="Seleccionar paciente" />
-      <Label layoutX="25.0" layoutY="135.0" text="Médico:" />
-      <ComboBox fx:id="comboBoxMedico" layoutX="120.0" layoutY="130.0" prefHeight="30.0" prefWidth="160.0" promptText="Seleccionar médico" />
-      <Label layoutX="25.0" layoutY="175.0" text="Fecha:" />
-      <DatePicker fx:id="datePickerFecha" layoutX="120.0" layoutY="170.0" prefHeight="30.0" prefWidth="160.0" promptText="Fecha de la cita" />
-      <Label layoutX="25.0" layoutY="215.0" text="Hora:" />
-      <ComboBox fx:id="comboBoxHora" layoutX="120.0" layoutY="210.0" prefHeight="30.0" prefWidth="160.0" promptText="Hora" />
-      <Label layoutX="25.0" layoutY="255.0" text="Estado:" />
-      <ComboBox fx:id="comboBoxEstado" layoutX="120.0" layoutY="250.0" prefHeight="30.0" prefWidth="160.0" promptText="Estado" />
-      <Label layoutX="25.0" layoutY="295.0" text="Observaciones:" />
-      <TextField fx:id="textFieldObservaciones" layoutX="120.0" layoutY="290.0" prefHeight="30.0" prefWidth="160.0" promptText="Observaciones (opcional)" />
-      <Label layoutX="305.0" layoutY="55.0" text="Fecha:" />
-      <DatePicker fx:id="datePickerFiltroFecha" layoutX="355.0" layoutY="50.0" prefHeight="30.0" prefWidth="135.0" promptText="Fecha" />
-      <ComboBox fx:id="comboBoxFiltroPeriodo" layoutX="500.0" layoutY="50.0" prefHeight="30.0" prefWidth="135.0" promptText="Día / Semana" />
-      <ComboBox fx:id="comboBoxFiltroEstado" layoutX="645.0" layoutY="50.0" prefHeight="30.0" prefWidth="150.0" promptText="Estado" />
-      <Label layoutX="305.0" layoutY="95.0" text="Buscar:" />
-      <TextField fx:id="textFieldBuscarPaciente" layoutX="355.0" layoutY="90.0" prefHeight="30.0" prefWidth="240.0" promptText="Buscar paciente por nombre o ID" />
-      <Button layoutX="605.0" layoutY="90.0" mnemonicParsing="false" onAction="#clicFiltrar" prefHeight="30.0" prefWidth="90.0" text="Filtrar" />
-      <Button layoutX="705.0" layoutY="90.0" mnemonicParsing="false" onAction="#clicVerTodas" prefHeight="30.0" prefWidth="90.0" text="Ver Todas" />
-      <TableView fx:id="tableViewCitas" layoutX="305.0" layoutY="130.0" onMouseClicked="#clicTabla" prefHeight="285.0" prefWidth="490.0" />
-      <ButtonBar layoutX="25.0" layoutY="425.0" prefHeight="40.0" prefWidth="770.0">
+      <Label layoutX="25.0" layoutY="55.0" text="%comun.id" />
+      <TextField fx:id="textFieldID" disable="true" editable="false" layoutX="120.0" layoutY="50.0" prefHeight="30.0" prefWidth="200.0" promptText="%comun.automatico" />
+      <Label layoutX="25.0" layoutY="105.0" text="%comun.paciente" />
+      <ComboBox fx:id="comboBoxPaciente" layoutX="120.0" layoutY="100.0" prefHeight="30.0" prefWidth="200.0" promptText="%comun.paciente.seleccionar" />
+      <Label layoutX="25.0" layoutY="155.0" text="%comun.medico" />
+      <ComboBox fx:id="comboBoxMedico" layoutX="120.0" layoutY="150.0" prefHeight="30.0" prefWidth="200.0" promptText="%comun.medico.seleccionar" />
+      <Label layoutX="25.0" layoutY="205.0" text="%comun.fecha" />
+      <DatePicker fx:id="datePickerFecha" layoutX="120.0" layoutY="200.0" prefHeight="30.0" prefWidth="200.0" promptText="%citas.fecha.prompt" />
+      <Label layoutX="25.0" layoutY="255.0" text="%citas.hora" />
+      <ComboBox fx:id="comboBoxHora" layoutX="120.0" layoutY="250.0" prefHeight="30.0" prefWidth="200.0" promptText="%citas.hora.prompt" />
+      <Label layoutX="25.0" layoutY="305.0" text="%comun.estado" />
+      <ComboBox fx:id="comboBoxEstado" layoutX="120.0" layoutY="300.0" prefHeight="30.0" prefWidth="200.0" promptText="%comun.estado.prompt" />
+      <Label layoutX="25.0" layoutY="355.0" text="%comun.observaciones" />
+      <TextField fx:id="textFieldObservaciones" layoutX="120.0" layoutY="350.0" prefHeight="30.0" prefWidth="200.0" promptText="%citas.observaciones.prompt" />
+      <Label layoutX="340.0" layoutY="55.0" text="%comun.fecha" />
+      <DatePicker fx:id="datePickerFiltroFecha" layoutX="390.0" layoutY="50.0" prefHeight="30.0" prefWidth="145.0" promptText="%comun.fecha.prompt" />
+      <ComboBox fx:id="comboBoxFiltroPeriodo" layoutX="545.0" layoutY="50.0" prefHeight="30.0" prefWidth="145.0" promptText="%comun.diaSemana" />
+      <ComboBox fx:id="comboBoxFiltroEstado" layoutX="700.0" layoutY="50.0" prefHeight="30.0" prefWidth="155.0" promptText="%comun.estado.prompt" />
+      <Label layoutX="340.0" layoutY="95.0" text="%comun.buscar.label" />
+      <TextField fx:id="textFieldBuscarPaciente" layoutX="390.0" layoutY="90.0" prefHeight="30.0" prefWidth="255.0" promptText="%citas.buscar.prompt" />
+      <Button layoutX="655.0" layoutY="90.0" mnemonicParsing="false" onAction="#clicFiltrar" prefHeight="30.0" prefWidth="95.0" text="%comun.filtrar" />
+      <Button layoutX="760.0" layoutY="90.0" mnemonicParsing="false" onAction="#clicVerTodas" prefHeight="30.0" prefWidth="95.0" text="%comun.verTodas" />
+      <TableView fx:id="tableViewCitas" layoutX="340.0" layoutY="130.0" onMouseClicked="#clicTabla" prefHeight="420.0" prefWidth="515.0">
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+      <ButtonBar layoutX="25.0" layoutY="570.0" prefHeight="40.0" prefWidth="830.0">
          <buttons>
-            <Button mnemonicParsing="false" onAction="#clicAgendar" text="Agendar" />
-            <Button mnemonicParsing="false" onAction="#clicModificar" text="Modificar" />
-            <Button mnemonicParsing="false" onAction="#clicRegistrarLlegada" text="Registrar Llegada" />
-            <Button mnemonicParsing="false" onAction="#clicCancelar" text="Cancelar Cita" />
-            <Button mnemonicParsing="false" onAction="#clicReporteAgenda" text="Imprimir Agenda" />
-            <Button mnemonicParsing="false" onAction="#clicLimpiar" text="Limpiar" />
+            <Button mnemonicParsing="false" onAction="#clicAgendar" text="%citas.agendar" />
+            <Button mnemonicParsing="false" onAction="#clicModificar" text="%comun.modificar" />
+            <Button mnemonicParsing="false" onAction="#clicRegistrarLlegada" text="%citas.registrarLlegada" />
+            <Button mnemonicParsing="false" onAction="#clicCancelar" text="%citas.cancelarCita" />
+            <Button mnemonicParsing="false" onAction="#clicReporteAgenda" text="%comun.imprimirAgenda" />
+            <Button mnemonicParsing="false" onAction="#clicLimpiar" text="%comun.limpiar" />
          </buttons>
       </ButtonBar>
    </children>

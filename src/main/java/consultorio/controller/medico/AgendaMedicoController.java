@@ -51,6 +51,7 @@ public class AgendaMedicoController implements Initializable {
     private CitaAdmon citaAdmon;
     private PacienteAdmon pacienteAdmon;
     private SesionUsuario sesionUsuario;
+    private ResourceBundle resources;
 
     public AgendaMedicoController() {
         citaAdmon = new CitaAdmon();
@@ -71,17 +72,17 @@ public class AgendaMedicoController implements Initializable {
             }
 
             if(!textFieldBuscarPaciente.getText().isEmpty()){
-                String buscar = textFieldBuscarPaciente.getText();
-                String nombrePaciente = pacienteAdmon.obtenerPacientePorId(cita.getPacienteID()).getNombre();
+                String buscar = textFieldBuscarPaciente.getText().trim().toLowerCase();
+                String nombrePaciente = pacienteAdmon.obtenerPacientePorId(cita.getPacienteID()).getNombre().toLowerCase();
                 String pacienteID = String.valueOf(cita.getPacienteID());
-                if(!nombrePaciente.contains(textFieldBuscarPaciente.getText()) && !pacienteID.contains(textFieldBuscarPaciente.getText())){
+                if(!nombrePaciente.contains(buscar) && !pacienteID.contains(buscar)){
                     coincide = false;
                 }
             }
 
-            if(comboBoxEstado.getSelectionModel().getSelectedItem()!=null && !comboBoxEstado.getSelectionModel().getSelectedItem().equalsIgnoreCase("Todas")){
-                if(!cita.getEstado().toString().equalsIgnoreCase(comboBoxEstado.getSelectionModel().getSelectedItem()))
-                    coincide=false;
+            int idxEstado = comboBoxEstado.getSelectionModel().getSelectedIndex();
+            if(idxEstado > 0 && cita.getEstado().ordinal() != idxEstado - 1){
+                coincide=false;
             }
 
             if(datePickerFecha.getValue()!=null){
@@ -89,7 +90,7 @@ public class AgendaMedicoController implements Initializable {
                 LocalDate fechaCita = cita.getFechaHora().toLocalDate();
 
                 if(comboBoxPeriodo.getSelectionModel().getSelectedItem()!=null){
-                    if(comboBoxPeriodo.getSelectionModel().getSelectedItem().equalsIgnoreCase("Semana")){
+                    if(comboBoxPeriodo.getSelectionModel().getSelectedIndex() == 1){
                         LocalDate fechaFin = fechaFiltro.plusDays(6);
                         if(fechaCita.isAfter(fechaFin) || fechaCita.isBefore(fechaFiltro)){
                             coincide = false;
@@ -124,44 +125,49 @@ public class AgendaMedicoController implements Initializable {
     public void clicAtenderCita(ActionEvent event) {
         if(tableViewCitas.getSelectionModel().getSelectedItem()!=null){
             sesionUsuario.setCitaGuardada((Cita)tableViewCitas.getSelectionModel().getSelectedItem());
-            Ventanas.abrirVentanaModal("/fxml/medico/registroConsulta.fxml", "Atender Consulta");
+            Ventanas.abrirVentanaModal("/fxml/medico/registroConsulta.fxml", resources.getString("titulo.atenderConsulta"));
         } else {
-            Ventanas.mostrarInfo("Seleccionar una cita de la tabla");
+            Ventanas.mostrarError(resources.getString("agendaMedico.error.seleccionarCita"));
         }
     }
 
     public void clicReporteAgenda(ActionEvent event) {
-        String fecha = datePickerFecha.getValue() != null ? datePickerFecha.getValue().toString() : LocalDate.now().toString();
-        Map<String, Object> parametros = new HashMap<>();
-        parametros.put("fecha", fecha);
+        LocalDate fecha = datePickerFecha.getValue();
+
+        Map parametros = new HashMap();
         parametros.put("medico_id", sesionUsuario.getUsuarioLogueado().getId());
+        if(fecha==null){
+            fecha=LocalDate.now();
+        }
+        parametros.put("fecha", fecha.toString());
         Reporte.generarReporte("src/main/resources/reportes/agenda_diaria.jasper", parametros);
     }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        this.resources = resources;
         inicializarTabla();
         cargarTabla();
 
-        comboBoxPeriodo.getItems().setAll("Día", "Semana");
-        comboBoxEstado.getItems().setAll("Todas", "Programada", "Atendida", "Cancelada");
+        comboBoxPeriodo.getItems().setAll(resources.getString("opcion.dia"), resources.getString("opcion.semana"));
+        comboBoxEstado.getItems().setAll(resources.getString("opcion.todas"), resources.getString("estadoCita.programada"), resources.getString("estadoCita.atendida"), resources.getString("estadoCita.cancelada"));
     }
 
     public void inicializarTabla() {
-        tcId = new TableColumn<>("ID");
+        tcId = new TableColumn<>(resources.getString("tabla.id"));
         tcId.setCellValueFactory(new PropertyValueFactory<>("id"));
 
-        tcFechaHora = new TableColumn<>("Fecha y Hora");
+        tcFechaHora = new TableColumn<>(resources.getString("tabla.fechaHora"));
         tcFechaHora.setCellValueFactory(new PropertyValueFactory<>("fechaHora"));
 
-        tcEstado = new TableColumn<>("Estado");
+        tcEstado = new TableColumn<>(resources.getString("comun.estado.prompt"));
         tcEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
 
-        tcObservaciones = new TableColumn<>("Observaciones");
+        tcObservaciones = new TableColumn<>(resources.getString("tabla.observaciones"));
         tcObservaciones.setCellValueFactory(new PropertyValueFactory<>("observaciones"));
 
 
-        tcPaciente = new TableColumn<>("Paciente");
+        tcPaciente = new TableColumn<>(resources.getString("tabla.paciente"));
         tcPaciente.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Cita, String>, ObservableValue<String>>() {
             @Override
             public ObservableValue<String> call(TableColumn.CellDataFeatures<Cita, String> param) {

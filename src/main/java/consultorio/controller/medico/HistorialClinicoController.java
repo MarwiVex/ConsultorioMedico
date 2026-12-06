@@ -3,6 +3,7 @@ package consultorio.controller.medico;
 import consultorio.admon.ConsultaAdmon;
 import consultorio.admon.PacienteAdmon;
 import consultorio.admon.PrescripcionAdmon;
+import consultorio.configuracion.ConfiguracionPropiedades;
 import consultorio.configuracion.Ventanas;
 import consultorio.modelo.Consulta;
 import consultorio.modelo.Paciente;
@@ -62,6 +63,7 @@ public class HistorialClinicoController implements Initializable {
     private PacienteAdmon pacienteAdmon;
     private ConsultaAdmon consultaAdmon;
     private PrescripcionAdmon prescripcionAdmon;
+    private ResourceBundle resources;
 
     public HistorialClinicoController(){
         pacienteAdmon = new PacienteAdmon();
@@ -70,12 +72,18 @@ public class HistorialClinicoController implements Initializable {
     }
 
     public void clicBuscar(ActionEvent event) {
-        LinkedList<Paciente>pacientes = pacienteAdmon.obtenerPacientes();
+        String busqueda = textFieldBuscar.getText().trim().toLowerCase();
+        if (busqueda.isEmpty()) {
+            Ventanas.mostrarError(resources.getString("historial.error.buscarVacio"));
+            return;
+        }
 
-        for(Paciente paciente: pacientes){
-            if(String.valueOf(paciente.getId()).equals(textFieldBuscar.getText()) || paciente.getNombre().equalsIgnoreCase(textFieldBuscar.getText())){
+        LinkedList<Paciente> pacientes = pacienteAdmon.obtenerPacientes();
+
+        for (Paciente paciente : pacientes) {
+            if (String.valueOf(paciente.getId()).equals(busqueda) || paciente.getNombre().toLowerCase().contains(busqueda)) {
                 llenarDatosPaciente(paciente);
-                Ventanas.mostrarInfo("Paciente encontrado");
+                Ventanas.mostrarInfo(resources.getString("historial.mensaje.encontrado"));
                 cargarTablaConsultas(paciente);
 
                 tableViewPrescripciones.getItems().clear();
@@ -84,12 +92,12 @@ public class HistorialClinicoController implements Initializable {
                 return;
             }
         }
-        Ventanas.mostrarInfo("No se encontro paciente");
+        Ventanas.mostrarInfo(resources.getString("historial.mensaje.noEncontrado"));
     }
 
     public void clicSeleccionar(ActionEvent actionEvent) {
         if(comboBoxPaciente.getSelectionModel().getSelectedItem() == null){
-            Ventanas.mostrarError("Seleccionar un paciente");
+            Ventanas.mostrarError(resources.getString("error.seleccionarPaciente"));
             return;
         }
         llenarDatosPaciente((Paciente)comboBoxPaciente.getSelectionModel().getSelectedItem());
@@ -124,57 +132,69 @@ public class HistorialClinicoController implements Initializable {
     }
 
     public void clicImprimirHistorial(ActionEvent event) {
-        if (!textFieldID.getText().isEmpty()) {
-            int pacienteId = Integer.parseInt(textFieldID.getText());
-            Map<String, Object> parametros = new HashMap<>();
-            parametros.put("paciente_id", pacienteId);
+        String pacienteID = textFieldID.getText();
+        if(!pacienteID.isEmpty()){
+            Map parametros = new HashMap();
+            parametros.put("paciente_id", Integer.valueOf(pacienteID));
+
             Reporte.generarReporte("src/main/resources/reportes/historial_clinico.jasper", parametros);
-        }else{Ventanas.mostrarError("seleccionar un paciente primero");}
+        }else{Ventanas.mostrarError(resources.getString("error.seleccionarPaciente"));}
     }
 
     public void clicImprimirReceta(ActionEvent event) {
+        Consulta consulta = tableViewConsultas.getSelectionModel().getSelectedItem();
+        if(consulta==null){
+            Ventanas.mostrarError(resources.getString("historial.error.seleccionarConsulta"));
+            return;
+        }
+        Map parametros = new HashMap();
+        parametros.put("consultorio_nombre", ConfiguracionPropiedades.getInstance().getNombre());
+        parametros.put("consulta_id", consulta.getId());
+
+        Reporte.generarReporte("src/main/resources/reportes/receta_medica.jasper", parametros);
     }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        this.resources = resources;
         inicializarTablas();
         comboBoxPaciente.getItems().setAll(pacienteAdmon.obtenerPacientes());
     }
 
     public void inicializarTablas() {
-        tcConsultaId = new TableColumn<>("ID");
+        tcConsultaId = new TableColumn<>(resources.getString("tabla.id"));
         tcConsultaId.setCellValueFactory(new PropertyValueFactory<>("id"));
 
-        tcConsultaFecha = new TableColumn<>("Fecha");
+        tcConsultaFecha = new TableColumn<>(resources.getString("comun.fecha.prompt"));
         tcConsultaFecha.setCellValueFactory(new PropertyValueFactory<>("fecha"));
 
-        tcConsultaMedico = new TableColumn<>("ID Médico");
+        tcConsultaMedico = new TableColumn<>(resources.getString("tabla.idMedico"));
         tcConsultaMedico.setCellValueFactory(new PropertyValueFactory<>("medicoID"));
 
-        tcConsultaDiagnostico = new TableColumn<>("Diagnóstico");
+        tcConsultaDiagnostico = new TableColumn<>(resources.getString("tabla.diagnostico"));
         tcConsultaDiagnostico.setCellValueFactory(new PropertyValueFactory<>("diagnostico"));
 
-        tcConsultaTratamiento = new TableColumn<>("Tratamiento");
+        tcConsultaTratamiento = new TableColumn<>(resources.getString("tabla.tratamiento"));
         tcConsultaTratamiento.setCellValueFactory(new PropertyValueFactory<>("tratamiento"));
 
-        tcConsultaObservaciones = new TableColumn<>("Observaciones");
+        tcConsultaObservaciones = new TableColumn<>(resources.getString("tabla.observaciones"));
         tcConsultaObservaciones.setCellValueFactory(new PropertyValueFactory<>("observaciones"));
 
         tableViewConsultas.getColumns().setAll(tcConsultaId, tcConsultaFecha, tcConsultaMedico, tcConsultaDiagnostico, tcConsultaTratamiento, tcConsultaObservaciones);
 
-        tcPrescMedicamento = new TableColumn<>("ID Medicamento");
+        tcPrescMedicamento = new TableColumn<>(resources.getString("tabla.idMedicamento"));
         tcPrescMedicamento.setCellValueFactory(new PropertyValueFactory<>("medicamentoID"));
 
-        tcPrescDosis = new TableColumn<>("Dosis");
+        tcPrescDosis = new TableColumn<>(resources.getString("tabla.dosis"));
         tcPrescDosis.setCellValueFactory(new PropertyValueFactory<>("dosis"));
 
-        tcPrescFrecuencia = new TableColumn<>("Frecuencia");
+        tcPrescFrecuencia = new TableColumn<>(resources.getString("tabla.frecuencia"));
         tcPrescFrecuencia.setCellValueFactory(new PropertyValueFactory<>("frecuencia"));
 
-        tcPrescDuracion = new TableColumn<>("Duración");
+        tcPrescDuracion = new TableColumn<>(resources.getString("tabla.duracion"));
         tcPrescDuracion.setCellValueFactory(new PropertyValueFactory<>("duracion"));
 
-        tcPrescIndicaciones = new TableColumn<>("Indicaciones");
+        tcPrescIndicaciones = new TableColumn<>(resources.getString("tabla.indicaciones"));
         tcPrescIndicaciones.setCellValueFactory(new PropertyValueFactory<>("indicaciones"));
 
         tableViewPrescripciones.getColumns().setAll(tcPrescMedicamento, tcPrescDosis, tcPrescFrecuencia, tcPrescDuracion, tcPrescIndicaciones);

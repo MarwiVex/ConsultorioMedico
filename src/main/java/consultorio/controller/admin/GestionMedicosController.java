@@ -54,6 +54,7 @@ public class GestionMedicosController implements Initializable {
     private EspecialidadAdmon especialidadAdmon = new EspecialidadAdmon();
     private UsuarioAdmon usuarioAdmon = new UsuarioAdmon();
     LinkedList<Especialidad> especialidades;
+    private ResourceBundle resources;
 
     public GestionMedicosController(){
         especialidadAdmon= new EspecialidadAdmon();
@@ -73,9 +74,9 @@ public class GestionMedicosController implements Initializable {
         textFieldContrasenia.clear();
         textFieldCorreo.setText(medico.getCorreo());
         if (medico.getEstado()) {
-            comboBoxEstado.getSelectionModel().select("Activo");
+            comboBoxEstado.getSelectionModel().select(resources.getString("opcion.activo"));
         } else {
-            comboBoxEstado.getSelectionModel().select("Inactivo");
+            comboBoxEstado.getSelectionModel().select(resources.getString("opcion.inactivo"));
         }
         for(Especialidad especialidad : comboBoxEspecialidad.getItems()){
             if(especialidad.getId() == medico.getEspecialidadID()){
@@ -88,7 +89,7 @@ public class GestionMedicosController implements Initializable {
     public void clicAgregar(ActionEvent event) {
         if (camposEstanLlenos(textFieldNombre, textFieldTelefono, textFieldUsuario, textFieldContrasenia, textFieldCorreo) && comboBoxEspecialidad.getSelectionModel().getSelectedItem() != null && comboBoxEstado.getSelectionModel().getSelectedItem() != null) {
             Boolean estado = true;
-            if (comboBoxEstado.getValue().equalsIgnoreCase("Inactivo")) {
+            if (comboBoxEstado.getValue().equalsIgnoreCase(resources.getString("opcion.inactivo"))) {
                 estado = false;
             }
 
@@ -100,12 +101,12 @@ public class GestionMedicosController implements Initializable {
             if (registrado) {
                 cargarTabla();
                 clicLimpiar(null);
-                Ventanas.mostrarInfo("Usuario agregado correctamente");
+                Ventanas.mostrarInfo(resources.getString("mensaje.usuarioAgregado"));
             } else {
-                Ventanas.mostrarError("No se pudo agregar al usuario");
+                Ventanas.mostrarError(resources.getString("error.agregarUsuario"));
             }
         } else{
-            Ventanas.mostrarError("Llene todos los campos");
+            Ventanas.mostrarError(resources.getString("error.camposVacios"));
         }
     }
 
@@ -115,7 +116,7 @@ public class GestionMedicosController implements Initializable {
             if (editado) {
                 cargarTabla();
                 clicLimpiar(null);
-                Ventanas.mostrarInfo("Estado actualizado correctamente");
+                Ventanas.mostrarInfo(resources.getString("mensaje.estadoActualizado"));
             }
         }
     }
@@ -133,32 +134,33 @@ public class GestionMedicosController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        this.resources = resources;
         inicializarTabla();
         cargarTabla();
         comboBoxEspecialidad.getItems().setAll(especialidades);
-        comboBoxEstado.getItems().setAll("Activo", "Inactivo");
+        comboBoxEstado.getItems().setAll(resources.getString("opcion.activo"), resources.getString("opcion.inactivo"));
     }
 
     public void inicializarTabla(){
-        tcId = new TableColumn<>("ID");
+        tcId = new TableColumn<>(resources.getString("tabla.id"));
         tcId.setCellValueFactory(new PropertyValueFactory<>("id"));
 
-        tcNombre = new TableColumn<>("Nombre");
+        tcNombre = new TableColumn<>(resources.getString("tabla.nombre"));
         tcNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
 
-        tcTelefono = new TableColumn<>("Teléfono");
+        tcTelefono = new TableColumn<>(resources.getString("comun.telefono.prompt"));
         tcTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
 
-        tcCorreo = new TableColumn<>("Correo");
+        tcCorreo = new TableColumn<>(resources.getString("tabla.correo"));
         tcCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
 
-        tcUsuario = new TableColumn<>("Usuario");
+        tcUsuario = new TableColumn<>(resources.getString("comun.usuario.prompt"));
         tcUsuario.setCellValueFactory(new PropertyValueFactory<>("username"));
 
-        tcEstado = new TableColumn<>("Estado");
+        tcEstado = new TableColumn<>(resources.getString("comun.estado.prompt"));
         tcEstado.setCellValueFactory(new PropertyValueFactory<>("estadoTexto"));
 
-        tcEspecialidad = new TableColumn<>("Especialidad");
+        tcEspecialidad = new TableColumn<>(resources.getString("comun.especialidad.prompt"));
         tcEspecialidad.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Medico, String>, ObservableValue<String>>() {
             @Override
             public ObservableValue<String> call(TableColumn.CellDataFeatures<Medico, String> param) {

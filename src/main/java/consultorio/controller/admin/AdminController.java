@@ -1,27 +1,33 @@
 package consultorio.controller.admin;
 
+import consultorio.configuracion.Idioma;
 import consultorio.configuracion.Ventanas;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.layout.StackPane;
 
 public class AdminController {
+    @FXML
+    private StackPane panelContenido;
+
     public void clicEspecialidades(ActionEvent actionEvent) {
-        Ventanas.abrirVentanaModal("/fxml/admin/gestionEspecialidades.fxml", "Gestión de Especialidades");
+        Ventanas.cargarVistaEnPanel(panelContenido, "/fxml/admin/gestionEspecialidades.fxml");
     }
 
     public void clicMedicos(ActionEvent actionEvent) {
-        Ventanas.abrirVentanaModal("/fxml/admin/gestionMedicos.fxml", "Gestión de Medicos");
+        Ventanas.cargarVistaEnPanel(panelContenido, "/fxml/admin/gestionMedicos.fxml");
     }
 
     public void clickAsistentes(ActionEvent actionEvent) {
-        Ventanas.abrirVentanaModal("/fxml/admin/gestionAsistentes.fxml", "Gestión de Asistentes");
+        Ventanas.cargarVistaEnPanel(panelContenido, "/fxml/admin/gestionAsistentes.fxml");
     }
 
     public void clickReportes(ActionEvent actionEvent) {
-        Ventanas.abrirVentanaModal("/fxml/admin/reporteConsultas.fxml", "Reporte de Consultas");
+        Ventanas.abrirVentanaModal("/fxml/admin/reporteConsultas.fxml", Idioma.getInstance().get("reporteConsultas.titulo"));
     }
 
     public void clicPerfil(ActionEvent actionEvent) {
-        Ventanas.abrirVentanaModal("/fxml/perfilUsuario.fxml", "Mi Perfil");
+        Ventanas.abrirVentanaModal("/fxml/perfilUsuario.fxml", Idioma.getInstance().get("comun.miPerfil"));
     }
 
     public void clickCerrarSesion(ActionEvent actionEvent) {

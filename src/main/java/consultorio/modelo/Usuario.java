@@ -1,5 +1,6 @@
 package consultorio.modelo;
 
+import consultorio.configuracion.Idioma;
 import consultorio.modelo.enums.Rol;
 
 import java.time.LocalDateTime;
@@ -77,9 +78,9 @@ public abstract class Usuario extends Persona{
 
     public String getEstadoTexto() {
         if (this.estado) {
-            return "Activo";
+            return Idioma.getInstance().get("opcion.activo");
         }
-        return "Inactivo";
+        return Idioma.getInstance().get("opcion.inactivo");
 
     }
 

@@ -48,6 +48,7 @@ public class GestionPacientesController implements Initializable {
     private TableColumn<Paciente, Sexo> tcSexo;
 
     private PacienteAdmon pacienteAdmon;
+    private ResourceBundle resources;
 
     public GestionPacientesController(){
         pacienteAdmon = new PacienteAdmon();
@@ -78,12 +79,12 @@ public class GestionPacientesController implements Initializable {
             if(registrado){
                 cargarTabla();
                 clicLimpiar(null);
-                Ventanas.mostrarInfo("Paciente agregado correctamente");
+                Ventanas.mostrarInfo(resources.getString("pacientes.mensaje.agregado"));
             } else {
-                Ventanas.mostrarError("No se pudo agregar al paciente");
+                Ventanas.mostrarError(resources.getString("pacientes.error.agregar"));
             }
         } else{
-            Ventanas.mostrarError("Llene todos los campos");
+            Ventanas.mostrarError(resources.getString("error.camposVacios"));
         }
     }
 
@@ -97,12 +98,12 @@ public class GestionPacientesController implements Initializable {
             if(editado){
                 cargarTabla();
                 clicLimpiar(null);
-                Ventanas.mostrarInfo("Paciente editado correctamente");
+                Ventanas.mostrarInfo(resources.getString("pacientes.mensaje.editado"));
             } else {
-                Ventanas.mostrarError("No se pudo editar al paciente");
+                Ventanas.mostrarError(resources.getString("pacientes.error.editar"));
             }
         } else{
-            Ventanas.mostrarError("Llene todos los campos");
+            Ventanas.mostrarError(resources.getString("error.camposVacios"));
         }
     }
 
@@ -118,7 +119,7 @@ public class GestionPacientesController implements Initializable {
         }
 
         if (pacientesFiltro.isEmpty()) {
-            Ventanas.mostrarInfo("No se encontraron pacientes con ese criterio");
+            Ventanas.mostrarInfo(resources.getString("pacientes.mensaje.sinResultados"));
             return;
         }
         tableViewPacientes.getItems().setAll(pacientesFiltro);
@@ -137,30 +138,31 @@ public class GestionPacientesController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        this.resources = resources;
         inicializarTabla();
         cargarTabla();
 
-        comboBoxSexo.getItems().setAll("Masculino", "Femenino", "Otro", "No especificado");
+        comboBoxSexo.getItems().setAll(resources.getString("sexo.masculino"), resources.getString("sexo.femenino"), resources.getString("sexo.otro"), resources.getString("sexo.noEspecificado"));
     }
 
     public void inicializarTabla(){
-        tcId = new TableColumn<>("ID");
+        tcId = new TableColumn<>(resources.getString("tabla.id"));
         tcId.setCellValueFactory(new PropertyValueFactory<>("id"));
 
-        tcNombre = new TableColumn<>("Nombre");
+        tcNombre = new TableColumn<>(resources.getString("tabla.nombre"));
         tcNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
 
-        tcTelefono = new TableColumn<>("Teléfono");
+        tcTelefono = new TableColumn<>(resources.getString("comun.telefono.prompt"));
         tcTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
 
-        tcCorreo = new TableColumn<>("Correo");
+        tcCorreo = new TableColumn<>(resources.getString("tabla.correo"));
         tcCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
 
 
-        tcSexo = new TableColumn<>("Sexo");
+        tcSexo = new TableColumn<>(resources.getString("comun.sexo.prompt"));
         tcSexo.setCellValueFactory(new PropertyValueFactory<>("sexo"));
 
-        tcFechaNacimiento = new TableColumn<>("Fecha Nacimiento");
+        tcFechaNacimiento = new TableColumn<>(resources.getString("tabla.fechaNacimiento"));
         tcFechaNacimiento.setCellValueFactory(new PropertyValueFactory<>("fechaNacimiento"));
 
         tableViewPacientes.getColumns().setAll(tcId, tcNombre, tcTelefono, tcCorreo, tcSexo, tcFechaNacimiento);

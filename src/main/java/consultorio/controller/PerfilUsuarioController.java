@@ -42,6 +42,7 @@ public class PerfilUsuarioController implements Initializable {
     private SesionUsuario sesionActual;
     private Usuario usuarioActual;
     private UsuarioAdmon usuarioAdmon;
+    private ResourceBundle resources;
 
     public PerfilUsuarioController(){
         sesionActual = SesionUsuario.getInstance();
@@ -50,7 +51,7 @@ public class PerfilUsuarioController implements Initializable {
     }
 
     public void clicGuardarDatos(ActionEvent event) {
-        if(Ventanas.mostrarConfirmacion("Confirmar para cambiar sus datos")){
+        if(Ventanas.mostrarConfirmacion(resources.getString("perfil.confirmar.datos"))){
             usuarioActual.setNombre(textFieldNombre.getText());
             usuarioActual.setTelefono(textFieldTelefono.getText());
             usuarioActual.setCorreo(textFieldCorreo.getText());
@@ -62,7 +63,7 @@ public class PerfilUsuarioController implements Initializable {
     public void clicCambiarContrasenia(ActionEvent event) {
         if(passwordFieldConfirmar.getText().equals(passwordFieldNueva.getText())){
             if(passwordFieldActual.getText().equals(usuarioActual.getContrasena())){
-                if(Ventanas.mostrarConfirmacion("Confirmar para cambiar contraseña")){
+                if(Ventanas.mostrarConfirmacion(resources.getString("perfil.confirmar.contrasena"))){
                     usuarioActual.setContrasena(passwordFieldNueva.getText());
                     usuarioAdmon.cambiarContrasenia(Integer.valueOf(textFieldID.getText()), passwordFieldNueva.getText());
 
@@ -70,12 +71,13 @@ public class PerfilUsuarioController implements Initializable {
                     passwordFieldConfirmar.clear();
                     passwordFieldNueva.clear();
                 }
-            }else{Ventanas.mostrarError("Contraseña actual no coincide");}
-        }else{Ventanas.mostrarError("Contraseñas no coinciden");}
+            }else{Ventanas.mostrarError(resources.getString("perfil.error.contrasenaActual"));}
+        }else{Ventanas.mostrarError(resources.getString("perfil.error.contrasenasNoCoinciden"));}
     }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        this.resources = resources;
         textFieldNombre.setText(usuarioActual.getNombre());
         textFieldTelefono.setText(usuarioActual.getTelefono());
         textFieldCorreo.setText(usuarioActual.getCorreo());

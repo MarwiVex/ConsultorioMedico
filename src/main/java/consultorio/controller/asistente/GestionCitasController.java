@@ -5,6 +5,7 @@ import consultorio.admon.MedicoAdmon;
 import consultorio.admon.PacienteAdmon;
 import consultorio.admon.UsuarioAdmon;
 import consultorio.configuracion.ConfiguracionPropiedades;
+import consultorio.configuracion.Idioma;
 import consultorio.configuracion.SesionUsuario;
 import consultorio.configuracion.Ventanas;
 import consultorio.modelo.Asistente;
@@ -73,6 +74,7 @@ public class GestionCitasController implements Initializable {
     private PacienteAdmon pacienteAdmon;
     private UsuarioAdmon usuarioAdmon;
     private MedicoAdmon medicoAdmon;
+    private ResourceBundle resources;
     private SesionUsuario sesionUsuario;
 
     public GestionCitasController() {
@@ -119,16 +121,16 @@ public class GestionCitasController implements Initializable {
             Boolean coincide = true;
 
             if(!textFieldBuscarPaciente.getText().isEmpty()){
-                String buscar = textFieldBuscarPaciente.getText();
-                String nombrePaciente = pacienteAdmon.obtenerPacientePorId(cita.getPacienteID()).getNombre();
+                String buscar = textFieldBuscarPaciente.getText().trim().toLowerCase();
+                String nombrePaciente = pacienteAdmon.obtenerPacientePorId(cita.getPacienteID()).getNombre().toLowerCase();
                 String pacienteID = String.valueOf(cita.getPacienteID());
-                if(!nombrePaciente.contains(textFieldBuscarPaciente.getText()) && !pacienteID.contains(textFieldBuscarPaciente.getText())){
+                if(!nombrePaciente.contains(buscar) && !pacienteID.contains(buscar)){
                     coincide = false;
                 }
             }
 
-            if(comboBoxFiltroEstado.getSelectionModel().getSelectedItem()!=null && !comboBoxFiltroEstado.getSelectionModel().getSelectedItem().equalsIgnoreCase("Todas")){
-                if(!cita.getEstado().toString().equalsIgnoreCase(comboBoxFiltroEstado.getSelectionModel().getSelectedItem()))
+            int idxEstado = comboBoxFiltroEstado.getSelectionModel().getSelectedIndex();
+            if(idxEstado > 0 && cita.getEstado().ordinal() != idxEstado - 1){
                 coincide=false;
             }
 
@@ -137,7 +139,7 @@ public class GestionCitasController implements Initializable {
                 LocalDate fechaCita = cita.getFechaHora().toLocalDate();
 
                 if(comboBoxFiltroPeriodo.getSelectionModel().getSelectedItem()!=null){
-                    if(comboBoxFiltroPeriodo.getSelectionModel().getSelectedItem().equalsIgnoreCase("Semana")){
+                    if(comboBoxFiltroPeriodo.getSelectionModel().getSelectedIndex() == 1){
                         LocalDate fechaFin = fechaFiltro.plusDays(6);
                         if(fechaCita.isAfter(fechaFin) || fechaCita.isBefore(fechaFiltro)){
                             coincide = false;
@@ -181,14 +183,14 @@ public class GestionCitasController implements Initializable {
                     if(registrado){
                         cargarTabla();
                         clicLimpiar(null);
-                        Ventanas.mostrarInfo("Cita agendada correctamente");
+                        Ventanas.mostrarInfo(resources.getString("citas.mensaje.agendada"));
                     }else{
-                        Ventanas.mostrarError("No se pudo agendar la cita");
+                        Ventanas.mostrarError(resources.getString("citas.error.agendar"));
                     }
-                }else{Ventanas.mostrarError("No se puede agendar en una fecha anterior");}
-            }else{Ventanas.mostrarError(String.format("No se trabajan los %s", diaEspanol));}
+                }else{Ventanas.mostrarError(resources.getString("citas.error.fechaAnterior"));}
+            }else{Ventanas.mostrarError(String.format(resources.getString("citas.error.diaNoLaboral"), diaEspanol));}
         }else{
-            Ventanas.mostrarError("Llene todos los campos requeridos");
+            Ventanas.mostrarError(resources.getString("error.camposVacios"));
         }
     }
 
@@ -212,50 +214,55 @@ public class GestionCitasController implements Initializable {
                     if(editado){
                         cargarTabla();
                         clicLimpiar(null);
-                        Ventanas.mostrarInfo("Cita modificada correctamente");
+                        Ventanas.mostrarInfo(resources.getString("citas.mensaje.modificada"));
                     }else{
-                        Ventanas.mostrarError("No se pudo modificar la cita");
+                        Ventanas.mostrarError(resources.getString("citas.error.modificar"));
                     }
-                }else{Ventanas.mostrarError("No se puede agendar en una fecha anterior");}
-            }else{Ventanas.mostrarError(String.format("No se trabajan los %s", diaEspanol));}
+                }else{Ventanas.mostrarError(resources.getString("citas.error.fechaAnterior"));}
+            }else{Ventanas.mostrarError(String.format(resources.getString("citas.error.diaNoLaboral"), diaEspanol));}
         }else{
-            Ventanas.mostrarError("Llene todos los campos requeridos");
+            Ventanas.mostrarError(resources.getString("error.camposVacios"));
         }
     }
 
     public void clicRegistrarLlegada(ActionEvent event) {
         if(camposEstanLlenos(textFieldID)){
-            String observaciones = String.format("Llego. %s", textFieldObservaciones.getText());
+            String observaciones = String.format("%s. %s", Idioma.getInstance().get("citas.prefijo.llego"), textFieldObservaciones.getText());
             citaAdmon.registrarLlegada(Integer.valueOf(textFieldID.getText()), observaciones);
-            Ventanas.mostrarInfo("Llegada de paciente registrada");
+            Ventanas.mostrarInfo(resources.getString("citas.mensaje.llegada"));
             cargarTabla();
             clicLimpiar(null);
         }else{
-            Ventanas.mostrarError("Seleccionar un id de paciente");
+            Ventanas.mostrarError(resources.getString("agendaMedico.error.seleccionarCita"));
         }
     }
 
     public void clicCancelar(ActionEvent event) {
         if (!textFieldID.getText().isEmpty()) {
-            if (Ventanas.mostrarConfirmacion("Confirmar cancelación de la cita")) {
+            if (Ventanas.mostrarConfirmacion(resources.getString("citas.confirmar.cancelar"))) {
                 Boolean cancelada = citaAdmon.cancelarCita(Integer.valueOf(textFieldID.getText()));
                 if (cancelada) {
                     cargarTabla();
                     clicLimpiar(null);
-                    Ventanas.mostrarInfo("Cita cancelada correctamente");
+                    Ventanas.mostrarInfo(resources.getString("citas.mensaje.cancelada"));
                 } else {
-                    Ventanas.mostrarError("No se pudo cancelar la cita");
+                    Ventanas.mostrarError(resources.getString("citas.error.cancelar"));
                 }
             }
         }
     }
 
     public void clicReporteAgenda(ActionEvent event) {
-        String fecha = datePickerFiltroFecha.getValue() != null ? datePickerFiltroFecha.getValue().toString() : LocalDate.now().toString();
-        Map<String, Object> parametros = new HashMap<>();
-        parametros.put("fecha", fecha);
+        LocalDate fecha = datePickerFiltroFecha.getValue();
+
+        Map parametros = new HashMap();
         parametros.put("medico_id", 0);
+        if(fecha==null){
+            fecha=LocalDate.now();
+        }
+        parametros.put("fecha", fecha.toString());
         Reporte.generarReporte("src/main/resources/reportes/agenda_diaria.jasper", parametros);
+
     }
 
     public void clicLimpiar(ActionEvent event) {
@@ -271,14 +278,15 @@ public class GestionCitasController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        this.resources = resources;
         inicializarTabla();
         cargarTabla();
 
         comboBoxPaciente.getItems().setAll(pacienteAdmon.obtenerPacientes());
         comboBoxMedico.getItems().setAll(usuarioAdmon.obtenerMedicos());
-        comboBoxEstado.getItems().setAll("Programada", "Cancelada");
-        comboBoxFiltroPeriodo.getItems().setAll("Día", "Semana");
-        comboBoxFiltroEstado.getItems().setAll("Todas", "Programada", "Atendida", "Cancelada");
+        comboBoxEstado.getItems().setAll(resources.getString("estadoCita.programada"), resources.getString("estadoCita.cancelada"));
+        comboBoxFiltroPeriodo.getItems().setAll(resources.getString("opcion.dia"), resources.getString("opcion.semana"));
+        comboBoxFiltroEstado.getItems().setAll(resources.getString("opcion.todas"), resources.getString("estadoCita.programada"), resources.getString("estadoCita.atendida"), resources.getString("estadoCita.cancelada"));
 
         try {
             ConfiguracionPropiedades config = ConfiguracionPropiedades.getInstance();
@@ -294,19 +302,19 @@ public class GestionCitasController implements Initializable {
     }
 
     public void inicializarTabla() {
-        tcId = new TableColumn<>("ID");
+        tcId = new TableColumn<>(resources.getString("tabla.id"));
         tcId.setCellValueFactory(new PropertyValueFactory<>("id"));
 
-        tcFechaHora = new TableColumn<>("Fecha y Hora");
+        tcFechaHora = new TableColumn<>(resources.getString("tabla.fechaHora"));
         tcFechaHora.setCellValueFactory(new PropertyValueFactory<>("fechaHora"));
 
-        tcEstado = new TableColumn<>("Estado");
+        tcEstado = new TableColumn<>(resources.getString("comun.estado.prompt"));
         tcEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
 
-        tcObservaciones = new TableColumn<>("Observaciones");
+        tcObservaciones = new TableColumn<>(resources.getString("tabla.observaciones"));
         tcObservaciones.setCellValueFactory(new PropertyValueFactory<>("observaciones"));
 
-        tcMedico = new TableColumn<>("Medicos");
+        tcMedico = new TableColumn<>(resources.getString("tabla.medico"));
         tcMedico.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Cita, String>, ObservableValue<String>>() {
             @Override
             public ObservableValue<String> call(TableColumn.CellDataFeatures<Cita, String> param) {
@@ -320,7 +328,7 @@ public class GestionCitasController implements Initializable {
             }
         });
 
-        tcPaciente = new TableColumn<>("Pacientes");
+        tcPaciente = new TableColumn<>(resources.getString("tabla.paciente"));
         tcPaciente.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Cita, String>, ObservableValue<String>>() {
             @Override
             public ObservableValue<String> call(TableColumn.CellDataFeatures<Cita, String> param) {

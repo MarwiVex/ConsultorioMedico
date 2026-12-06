@@ -12,20 +12,16 @@
   * `PrescripcionAdmon` (inserción de recetas de medicamentos asociadas a `consulta_id` y consulta de medicamentos prescritos).
 
 ## 3. [Funcionalidades Finales del Sistema]
-- [x] **Historial Clínico del Paciente**: búsqueda de paciente, visualización cronológica de consultas y detalle de prescripciones. *(Completado)*
-- [ ] **Generación de Reportes con JasperReports**.
-- [ ] **Internacionalización (i18n)** con `ResourceBundle` / archivos `.properties`.
+- [ ] **Internacionalización (i18n)** con `ResourceBundle` / archivos `.properties` (`messages_es.properties` y `messages_en.properties`, detección con `Locale.getDefault()`).
+
+## 4. [Despliegue fuera de IntelliJ (Requisito 7.5 — 10%)]
+- [ ] **Rutas de los reportes al empaquetar**: todos los controladores llaman a `"src/main/resources/reportes/....jasper"`. Eso funciona dentro de IntelliJ, pero cuando generes el Fat-JAR (`./mvnw package`) y lo ejecutes en otra computadora, la carpeta `src/main/resources/` no existe en disco y fallará al abrir cualquier reporte.
+  * **Solución**: en `Reporte.java`, cargar el reporte desde el classpath con `Reporte.class.getResourceAsStream("/reportes/...")` (y pasar `"/reportes/....jasper"`), o bien asegurarse de copiar la carpeta `reportes/` junto al `.jar`.
+- [ ] **Prueba real de despliegue**: generar el `.jar` con `./mvnw package`, copiarlo a una carpeta limpia junto con `consultorio.properties` y la carpeta `data/consultorio.db`, y verificar que arranque y genere reportes sin abrir IntelliJ.
+- [ ] **Archivos fuente `.jrxml`** *(Requisito 7.4)*: verificar/incluir los `.jrxml` correspondientes a los 4 reportes si la entrega los solicita.
+- [ ] *(Limpieza opcional)*: en `src/main/resources/img/` hay varias imágenes de prueba (`67`, `Carta de motivos...`) que no parecen usarse y solo engordan el `.jar`.
 
 ---
-
-## 4. [Especificación de Reportes - JasperReports]
-
-| Reporte | ¿Quién lo genera / Ubicación y Botones? | Contenido requerido | Parámetros |
-| :--- | :--- | :--- | :--- |
-| **1. Resumen de consultas** | **Administrador**:<br>• Menú Admin (`adminMenu.fxml`) → Botón `"Reportes"` (`#clickReportes`). | Periodo seleccionado; total de consultas realizadas; número de pacientes atendidos; consultas por médico; consultas por especialidad; citas canceladas y atendidas. | `fechaInicio`, `fechaFin` |
-| **2. Agenda diaria** | **Médico y Asistente**:<br>• Agenda Médico (`agendaMedico.fxml`) → Botón `"Imprimir Agenda"` (`#clicReporteAgenda`).<br>• Gestión Citas (`gestionCitas.fxml`) → Botón `"Imprimir Agenda"` (`#clicReporteAgenda`). | Fecha seleccionada; hora de las citas; nombre del paciente; nombre del médico; especialidad médica; estado de la cita. | `fecha`, *(opcional `medico_id`)* |
-| **3. Historial clínico** | **Médico**:<br>• Historial Clínico (`historialClinico.fxml`) → Botón `"Imprimir Historial Clínico"` (`#clicImprimirHistorial`). | Datos generales del paciente; fecha de consultas; médico y especialidad de cada consulta; diagnósticos; tratamientos; medicamentos prescritos. | `paciente_id` |
-| **4. Receta médica** | **Médico**:<br>• Registro Consulta (`registroConsulta.fxml`) → Botón `"Imprimir Receta"` (`#clicImprimirReceta`).<br>• Historial Clínico (`historialClinico.fxml`) → Botón `"Imprimir Receta de Consulta"` (`#clicImprimirReceta`). | Nombre del consultorio; nombre del médico; especialidad médica; nombre del paciente; fecha de consulta; lista de medicamentos prescritos (dosis, frecuencia, duración, indicaciones); espacio para firma del médico. | `consulta_id` |
 
 Sistema de administración de un consultorio médico
 UA- IILI04132

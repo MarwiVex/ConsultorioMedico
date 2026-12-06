@@ -36,6 +36,7 @@ public class GestionEspecialidadesController implements Initializable {
 
     private UsuarioAdmon usuarioAdmon;
     private EspecialidadAdmon especialidadAdmon;
+    private ResourceBundle resources;
 
     public GestionEspecialidadesController(){
         usuarioAdmon = new UsuarioAdmon();
@@ -52,9 +53,9 @@ public class GestionEspecialidadesController implements Initializable {
         textFieldNombre.setText(especialidad.getNombre());
         textFieldDescripcion.setText(especialidad.getDescripcion());
         if(especialidad.getEstado()){
-            comboBoxEstado.getSelectionModel().select("Activo");
+            comboBoxEstado.getSelectionModel().select(resources.getString("opcion.activo"));
         }else {
-            comboBoxEstado.getSelectionModel().select("Inactivo");
+            comboBoxEstado.getSelectionModel().select(resources.getString("opcion.inactivo"));
         }
 
         LinkedList<String> nombres = new LinkedList<>();
@@ -69,7 +70,7 @@ public class GestionEspecialidadesController implements Initializable {
         if(camposEstanLlenos(textFieldNombre, textFieldDescripcion) && comboBoxEstado.getSelectionModel().getSelectedItem()!=null){
             Especialidad especialidad = new Especialidad(textFieldNombre.getText(), textFieldDescripcion.getText());
             Boolean estado = true;
-            if (comboBoxEstado.getSelectionModel().getSelectedItem().equalsIgnoreCase("Inactivo")){
+            if (comboBoxEstado.getSelectionModel().getSelectedItem().equalsIgnoreCase(resources.getString("opcion.inactivo"))){
                 estado = false;
             }
             especialidad.setEstado(estado);
@@ -78,12 +79,12 @@ public class GestionEspecialidadesController implements Initializable {
             if(registrado){
                 cargarTabla();
                 clicLimpiar(null);
-                Ventanas.mostrarInfo("Especialidad agregada correctamente");
+                Ventanas.mostrarInfo(resources.getString("especialidades.mensaje.agregada"));
             }else {
-                Ventanas.mostrarError("No se pudo agregar al usuario");
+                Ventanas.mostrarError(resources.getString("especialidades.error.agregar"));
             }
         } else{
-            Ventanas.mostrarError("Llene todos los campos");
+            Ventanas.mostrarError(resources.getString("error.camposVacios"));
         }
     }
 
@@ -91,7 +92,7 @@ public class GestionEspecialidadesController implements Initializable {
         if(camposEstanLlenos(textFieldNombre, textFieldDescripcion, textFieldID) && comboBoxEstado.getSelectionModel().getSelectedItem()!=null){
 
             Boolean estado = true;
-            if (comboBoxEstado.getSelectionModel().getSelectedItem().equalsIgnoreCase("Inactivo")){
+            if (comboBoxEstado.getSelectionModel().getSelectedItem().equalsIgnoreCase(resources.getString("opcion.inactivo"))){
                 estado = false;
             }
             Especialidad especialidad = new Especialidad(Integer.valueOf(textFieldID.getText()), textFieldNombre.getText(), textFieldDescripcion.getText(), estado);
@@ -100,12 +101,12 @@ public class GestionEspecialidadesController implements Initializable {
             if(registrado){
                 cargarTabla();
                 clicLimpiar(null);
-                Ventanas.mostrarInfo("Especialidad editada correctamente");
+                Ventanas.mostrarInfo(resources.getString("especialidades.mensaje.editada"));
             }else {
-                Ventanas.mostrarError("No se pudo editar La especialidad");
+                Ventanas.mostrarError(resources.getString("especialidades.error.editar"));
             }
         } else{
-            Ventanas.mostrarError("Llene todos los campos");
+            Ventanas.mostrarError(resources.getString("error.camposVacios"));
         }
     }
 
@@ -115,7 +116,7 @@ public class GestionEspecialidadesController implements Initializable {
             if (editado) {
                 cargarTabla();
                 clicLimpiar(null);
-                Ventanas.mostrarInfo("Estado actualizado correctamente");
+                Ventanas.mostrarInfo(resources.getString("mensaje.estadoActualizado"));
             }
         }
     }
@@ -130,22 +131,23 @@ public class GestionEspecialidadesController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        this.resources = resources;
         inicializarTabla();
         cargarTabla();
-        comboBoxEstado.getItems().setAll("Activo", "Inactivo");
+        comboBoxEstado.getItems().setAll(resources.getString("opcion.activo"), resources.getString("opcion.inactivo"));
     }
 
     public void inicializarTabla() {
-        tcId = new TableColumn<>("ID");
+        tcId = new TableColumn<>(resources.getString("tabla.id"));
         tcId.setCellValueFactory(new PropertyValueFactory<>("id"));
 
-        tcNombre = new TableColumn<>("Nombre");
+        tcNombre = new TableColumn<>(resources.getString("tabla.nombre"));
         tcNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
 
-        tcDescripcion = new TableColumn<>("Descripcion");
+        tcDescripcion = new TableColumn<>(resources.getString("especialidades.descripcion.prompt"));
         tcDescripcion.setCellValueFactory(new PropertyValueFactory<>("descripcion"));
 
-        tcEstado = new TableColumn<>("Estado");
+        tcEstado = new TableColumn<>(resources.getString("comun.estado.prompt"));
         tcEstado.setCellValueFactory(new PropertyValueFactory<>("estadoTexto"));
 
         tableViewEspecialidades.getColumns().setAll(tcId, tcNombre, tcDescripcion, tcEstado);

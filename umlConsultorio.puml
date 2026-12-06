@@ -1,0 +1,695 @@
+@startuml
+abstract class consultorio.modelo.Usuario {
+# String username
+# String contrasena
+# Boolean estado
+# Rol rol
+# LocalDateTime fechaAlta
++ String getUsername()
++ void setUsername(String)
++ String getContrasena()
++ void setContrasena(String)
++ Rol getRol()
++ void setRol(Rol)
++ Boolean getEstado()
++ void setEstado(Boolean)
++ LocalDateTime getFechaAlta()
++ String getEstadoTexto()
++ {abstract}String getRutaFxml()
+}
+
+
+class consultorio.configuracion.SesionUsuario {
+- {static} SesionUsuario sesionUsuario
+- Usuario usuarioLogueado
+- Cita citaGuardada
++ {static} SesionUsuario getInstance()
++ void setUsuarioLogueado(Usuario)
++ Usuario getUsuarioLogueado()
++ void cerrarSesion()
++ Cita getCitaGuardada()
++ void setCitaGuardada(Cita)
+}
+
+
+class consultorio.admon.PacienteAdmon {
+- ConexionBD conexion
++ LinkedList<Paciente> obtenerPacientes()
++ Boolean registrarPaciente(Paciente)
++ Boolean editarPaciente(Paciente)
++ Boolean eliminarPaciente(Integer)
++ Paciente obtenerPacientePorId(int)
+}
+
+
+class consultorio.servicios.Agenda {
+}
+enum consultorio.modelo.enums.Sexo {
++  MASCULINO
++  FEMENINO
++  OTRO
++  NOESPECIFICADO
+}
+
+class consultorio.admon.MedicamentoAdmon {
+- ConexionBD conexion
++ String obtenerNombrePorId(int)
++ Medicamento obtenerMedicamentoPorId(int)
++ LinkedList<Medicamento> obtenerMedicamentos()
++ LinkedList<Medicamento> obtenerMedicamentosActivos()
++ Boolean registrarMedicamento(Medicamento)
++ Boolean editarMedicamento(Medicamento)
+}
+
+
+class consultorio.configuracion.Idioma {
+}
+class consultorio.admon.PrescripcionAdmon {
+- ConexionBD conexion
++ Boolean registrarPrescripcion(Prescripcion)
++ Boolean registrarPrescripciones(LinkedList<Prescripcion>,int)
++ LinkedList<Prescripcion> obtenerPrescripciones()
++ Boolean eliminarPrescripcion(int)
+}
+
+
+class consultorio.controller.asistente.GestionPacientesController {
+- TextField textFieldID
+- TextField textFieldNombre
+- DatePicker datePickerFechaNacimiento
+- ComboBox<String> comboBoxSexo
+- TextField textFieldTelefono
+- TextField textFieldCorreo
+- TextField textFieldBuscar
+- TableView<Paciente> tableViewPacientes
+- TableColumn<Paciente,Integer> tcId
+- TableColumn<Paciente,String> tcNombre
+- TableColumn<Paciente,LocalDate> tcFechaNacimiento
+- TableColumn<Paciente,String> tcTelefono
+- TableColumn<Paciente,String> tcCorreo
+- TableColumn<Paciente,Sexo> tcSexo
+- PacienteAdmon pacienteAdmon
++ void clicTabla(MouseEvent)
++ void clicAgregar(ActionEvent)
++ void clicModificar(ActionEvent)
++ void clicBuscar(ActionEvent)
++ void clicLimpiar(ActionEvent)
++ void initialize(URL,ResourceBundle)
++ void inicializarTabla()
++ void cargarTabla()
++ Boolean camposEstanLlenos(TextField)
+}
+
+
+class consultorio.ConsultorioApplication {
++ void start(Stage)
+}
+
+class consultorio.admon.ConsultaAdmon {
+- ConexionBD conexion
++ Boolean registrarConsulta(Consulta)
++ int obtenerUltimoId()
++ LinkedList<Consulta> obtenerConsultas()
+}
+
+
+class consultorio.modelo.Asistente {
++ String getRutaFxml()
+}
+
+class consultorio.controller.admin.GestionAsistentesController {
+- TextField textFieldID
+- TextField textFieldNombre
+- TextField textFieldTelefono
+- TextField textFieldCorreo
+- TextField textFieldUsuario
+- PasswordField textFieldContrasenia
+- ComboBox<String> comboBoxEstado
+- TableView<Asistente> tableViewAsistentes
+- TableColumn<Asistente,Integer> tcId
+- TableColumn<Asistente,String> tcNombre
+- TableColumn<Asistente,String> tcTelefono
+- TableColumn<Asistente,String> tcCorreo
+- TableColumn<Asistente,String> tcUsuario
+- TableColumn<Asistente,String> tcEstado
+- UsuarioAdmon usuarioAdmon
++ void clicTabla(MouseEvent)
++ void clicAgregar(ActionEvent)
++ void clicActivarDesactivar(ActionEvent)
++ void clicLimpiar(ActionEvent)
++ void initialize(URL,ResourceBundle)
++ void inicializarTabla()
++ void cargarTabla()
++ Boolean camposEstanLlenos(TextField)
+}
+
+
+class consultorio.controller.LoginController {
+- TextField textFieldUsuario
+- PasswordField textFieldContrasenia
+- Autenticacion autentica
+- Usuario usuario
+- SesionUsuario sesionUsuario
++ void clicLogin(ActionEvent)
+}
+
+
+class consultorio.controller.medico.HistorialClinicoController {
+- TextField textFieldBuscar
+- TextField textFieldID
+- TextField textFieldNombre
+- TextField textFieldFechaNacimiento
+- TextField textFieldSexo
+- TextField textFieldTelefono
+- TableView<Consulta> tableViewConsultas
+- TextArea textAreaSintomas
+- TextArea textAreaDiagnostico
+- TableView<Prescripcion> tableViewPrescripciones
+- ComboBox comboBoxPaciente
+- TableColumn<Consulta,Integer> tcConsultaId
+- TableColumn<Consulta,LocalDate> tcConsultaFecha
+- TableColumn<Consulta,Integer> tcConsultaMedico
+- TableColumn<Consulta,String> tcConsultaDiagnostico
+- TableColumn<Consulta,String> tcConsultaTratamiento
+- TableColumn<Consulta,String> tcConsultaObservaciones
+- TableColumn<Prescripcion,Integer> tcPrescMedicamento
+- TableColumn<Prescripcion,String> tcPrescDosis
+- TableColumn<Prescripcion,String> tcPrescFrecuencia
+- TableColumn<Prescripcion,String> tcPrescDuracion
+- TableColumn<Prescripcion,String> tcPrescIndicaciones
+- PacienteAdmon pacienteAdmon
+- ConsultaAdmon consultaAdmon
+- PrescripcionAdmon prescripcionAdmon
++ void clicBuscar(ActionEvent)
++ void clicSeleccionar(ActionEvent)
++ void clicLimpiar(ActionEvent)
++ void clicTablaConsultas(MouseEvent)
++ void clicImprimirHistorial(ActionEvent)
++ void clicImprimirReceta(ActionEvent)
++ void initialize(URL,ResourceBundle)
++ void inicializarTablas()
++ void llenarDatosPaciente(Paciente)
++ void cargarTablaConsultas(Paciente)
++ void cargarTablaPrescripciones(Consulta)
+}
+
+
+class consultorio.modelo.Especialidad {
+}
+class consultorio.admon.UsuarioAdmon {
+- ConexionBD conexion
++ LinkedList<Asistente> obtenerAsistentes()
++ LinkedList<Medico> obtenerMedicos()
++ LinkedList<Admin> obtenerAdmins()
++ Boolean registrarUsuario(Usuario)
++ Boolean editarUsuario(Usuario)
++ Boolean cambiarEstadoUsuario(Integer)
++ Boolean eliminarUsuario(Integer)
++ LinkedList<String> obtenerNombresMedicosPorEspecialidad(int)
++ Boolean actualizarPerfil(Usuario)
++ Boolean cambiarContrasenia(int,String)
+}
+
+
+class consultorio.Launcher {
++ {static} void main(String[])
+}
+
+class consultorio.configuracion.Ventanas {
++ {static} void cambiarContenidoVentana(Stage,String,String)
++ {static} void abrirVentanaModal(String,String)
++ {static} void mostrarError(String)
++ {static} void mostrarInfo(String)
++ {static} boolean mostrarConfirmacion(String)
++ {static} void cerrarSesion(ActionEvent)
+}
+
+class consultorio.servicios.Autenticacion {
+- Usuario usuario
+- ConexionBD conexion
++ Usuario autenticar(String,String)
+}
+
+
+class consultorio.controller.medico.MedicoController {
++ void clicAgenda(ActionEvent)
++ void clicHistorial(ActionEvent)
++ void clicPerfil(ActionEvent)
++ void clickCerrarSesion(ActionEvent)
+}
+
+class consultorio.controller.PerfilUsuarioController {
+- TextField textFieldID
+- TextField textFieldUsuario
+- TextField textFieldNombre
+- TextField textFieldTelefono
+- TextField textFieldCorreo
+- Label labelEspecialidad
+- TextField textFieldEspecialidad
+- PasswordField passwordFieldActual
+- PasswordField passwordFieldNueva
+- PasswordField passwordFieldConfirmar
+- SesionUsuario sesionActual
+- Usuario usuarioActual
+- UsuarioAdmon usuarioAdmon
++ void clicGuardarDatos(ActionEvent)
++ void clicCambiarContrasenia(ActionEvent)
++ void initialize(URL,ResourceBundle)
+}
+
+
+class consultorio.controller.asistente.GestionCitasController {
+- TextField textFieldID
+- ComboBox<Paciente> comboBoxPaciente
+- ComboBox<Medico> comboBoxMedico
+- DatePicker datePickerFecha
+- ComboBox<String> comboBoxHora
+- ComboBox<String> comboBoxEstado
+- TextField textFieldObservaciones
+- DatePicker datePickerFiltroFecha
+- ComboBox<String> comboBoxFiltroPeriodo
+- ComboBox<String> comboBoxFiltroEstado
+- TextField textFieldBuscarPaciente
+- TableView<Cita> tableViewCitas
+- TableColumn<Cita,Integer> tcId
+- TableColumn<Cita,LocalDateTime> tcFechaHora
+- TableColumn<Cita,EstadoCita> tcEstado
+- TableColumn<Cita,String> tcObservaciones
+- TableColumn<Cita,String> tcPaciente
+- TableColumn<Cita,String> tcMedico
+- CitaAdmon citaAdmon
+- PacienteAdmon pacienteAdmon
+- UsuarioAdmon usuarioAdmon
+- MedicoAdmon medicoAdmon
+- SesionUsuario sesionUsuario
++ void clicTabla(MouseEvent)
++ void clicFiltrar(ActionEvent)
++ void clicVerTodas(ActionEvent)
++ void clicAgendar(ActionEvent)
++ void clicModificar(ActionEvent)
++ void clicRegistrarLlegada(ActionEvent)
++ void clicCancelar(ActionEvent)
++ void clicReporteAgenda(ActionEvent)
++ void clicLimpiar(ActionEvent)
++ void initialize(URL,ResourceBundle)
++ void inicializarTabla()
++ void cargarTabla()
++ Boolean camposEstanLlenos(TextField)
+}
+
+
+class consultorio.modelo.Prescripcion {
+- Integer id
+- Integer consultaID
+- Integer medicamentoID
+- String dosis
+- String frecuencia
+- String duracion
+- String indicaciones
++ Integer getId()
++ void setId(Integer)
++ Integer getMedicamentoID()
++ void setMedicamentoID(Integer)
++ String getDosis()
++ void setDosis(String)
++ String getDuracion()
++ void setDuracion(String)
++ String getIndicaciones()
++ void setIndicaciones(String)
++ String getFrecuencia()
++ void setFrecuencia(String)
++ Integer getConsultaID()
++ void setConsultaID(Integer)
+}
+
+
+class consultorio.modelo.Paciente {
+- LocalDate fechaNacimiento
+- LocalDate fechaRegistro
+- Sexo sexo
++ LocalDate getFechaNacimiento()
++ void setFechaNacimiento(LocalDate)
++ LocalDate getFechaRegistro()
++ void setFechaRegistro(LocalDate)
++ Sexo getSexo()
++ void setSexo(Sexo)
++ String toString()
+}
+
+
+class consultorio.controller.medico.RegistroConsultaController {
+- TextField textFieldCitaID
+- TextField textFieldPaciente
+- DatePicker datePickerFecha
+- TextArea textAreaSintomas
+- TextArea textAreaDiagnostico
+- TextArea textAreaTratamiento
+- TextField textFieldObservaciones
+- ComboBox<Medicamento> comboBoxMedicamento
+- TextField textFieldDosis
+- TextField textFieldFrecuencia
+- TextField textFieldDuracion
+- TextField textFieldIndicaciones
+- TableView<Prescripcion> tableViewPrescripciones
+- TableColumn<Prescripcion,Integer> tcMedicamento
+- TableColumn<Prescripcion,String> tcDosis
+- TableColumn<Prescripcion,String> tcFrecuencia
+- TableColumn<Prescripcion,String> tcDuracion
+- TableColumn<Prescripcion,String> tcIndicaciones
+- PacienteAdmon pacienteAdmon
+- SesionUsuario sesionUsuario
+- MedicamentoAdmon medicamentoAdmon
+- ConsultaAdmon consultaAdmon
+- LinkedList<Prescripcion> prescripciones
++ void clicAgregarPrescripcion(ActionEvent)
++ void clicEliminarPrescripcion(ActionEvent)
++ void clicGuardarConsulta(ActionEvent)
++ void clicImprimirReceta(ActionEvent)
++ void clicLimpiar(ActionEvent)
++ void clicTablaPrescripciones(MouseEvent)
++ void initialize(URL,ResourceBundle)
++ void inicializarTabla()
++ Boolean camposEstanLlenosTextField(TextField)
++ Boolean camposEstanLlenosTextArea(TextArea)
++ void cargarTabla()
+}
+
+
+enum consultorio.modelo.enums.EstadoCita {
++  PROGRAMADA
++  ATENDIDA
++  CANCELADA
+}
+
+class consultorio.controller.medico.AgendaMedicoController {
+- DatePicker datePickerFecha
+- ComboBox<String> comboBoxPeriodo
+- ComboBox<String> comboBoxEstado
+- TextField textFieldBuscarPaciente
+- TableView<Cita> tableViewCitas
+- TableColumn<Cita,Integer> tcId
+- TableColumn<Cita,String> tcPaciente
+- TableColumn<Cita,LocalDateTime> tcFechaHora
+- TableColumn<Cita,EstadoCita> tcEstado
+- TableColumn<Cita,String> tcObservaciones
+- CitaAdmon citaAdmon
+- PacienteAdmon pacienteAdmon
+- SesionUsuario sesionUsuario
++ void clicFiltrar(ActionEvent)
++ void clicVerTodas(ActionEvent)
++ void clicLimpiar(ActionEvent)
++ void clicAtenderCita(ActionEvent)
++ void clicReporteAgenda(ActionEvent)
++ void initialize(URL,ResourceBundle)
++ void inicializarTabla()
++ void cargarTabla()
+}
+
+
+class consultorio.admon.EspecialidadAdmon {
+~ ConexionBD conexion
++ String obtenerNombrePorId(int)
++ Especialidad obtenerEspecialidadPorId(int)
++ LinkedList<Especialidad> obtenerEspecialidadesActivas()
++ LinkedList<Especialidad> obtenerEspecialidades()
++ Boolean registrarEspecialidad(Especialidad)
++ Boolean editarEspecialidad(Especialidad)
++ Boolean cambiarEstadoEspecialidad(Integer)
+}
+
+
+enum consultorio.modelo.enums.Rol {
++  ADMIN
++  ASISTENTE
++  MEDICO
+}
+
+class consultorio.controller.admin.GestionMedicosController {
+- TextField textFieldID
+- TextField textFieldNombre
+- TextField textFieldTelefono
+- TextField textFieldCorreo
+- ComboBox<Especialidad> comboBoxEspecialidad
+- TextField textFieldUsuario
+- PasswordField textFieldContrasenia
+- ComboBox<String> comboBoxEstado
+- TableView<Medico> tableViewMedicos
+- TableColumn<Medico,Integer> tcId
+- TableColumn<Medico,String> tcNombre
+- TableColumn<Medico,String> tcTelefono
+- TableColumn<Medico,String> tcCorreo
+- TableColumn<Medico,String> tcUsuario
+- TableColumn<Medico,String> tcEstado
+- TableColumn<Medico,String> tcEspecialidad
+- EspecialidadAdmon especialidadAdmon
+- UsuarioAdmon usuarioAdmon
+~ LinkedList<Especialidad> especialidades
++ void clicTabla(MouseEvent)
++ void clicAgregar(ActionEvent)
++ void clicActivarDesactivar(ActionEvent)
++ void clicLimpiar(ActionEvent)
++ void initialize(URL,ResourceBundle)
++ void inicializarTabla()
++ void cargarTabla()
++ Boolean camposEstanLlenos(TextField)
+}
+
+
+class consultorio.modelo.Admin {
++ String getRutaFxml()
+}
+
+class consultorio.configuracion.ConfiguracionPropiedades {
+- String nombre
+- LocalTime horaInicio
+- LocalTime horaFin
+- String diasAtencion
+- String url
+- Properties propiedades
+- {static} ConfiguracionPropiedades configuracionPropiedades
++ {static} ConfiguracionPropiedades getInstance()
++ String getNombre()
++ void setNombre(String)
++ LocalTime getHoraInicio()
++ void setHoraInicio(LocalTime)
++ Properties getPropiedades()
++ void setPropiedades(Properties)
++ String getDiasAtencion()
++ void setDiasAtencion(String)
++ String getUrl()
++ void setUrl(String)
++ LocalTime getHoraFin()
++ void setHoraFin(LocalTime)
+}
+
+
+class consultorio.servicios.Reporte {
++ {static} void generarReporte(String,Map<String,Object>)
+}
+
+class consultorio.modelo.Consulta {
+- Integer id
+- Integer pacienteID
+- Integer medicoID
+- Integer citaID
+- LocalDate fecha
+- String sintomas
+- String diagnostico
+- String observaciones
+- String tratamiento
+- LinkedList<Prescripcion> prescripciones
++ Integer getId()
++ void setId(Integer)
++ Integer getPacienteID()
++ void setPacienteID(Integer)
++ String getSintomas()
++ void setSintomas(String)
++ String getDiagnostico()
++ void setDiagnostico(String)
++ String getTratamiento()
++ void setTratamiento(String)
++ String getObservaciones()
++ void setObservaciones(String)
++ LocalDate getFecha()
++ void setFecha(LocalDate)
++ Integer getMedicoID()
++ void setMedicoID(Integer)
++ Integer getCitaID()
++ void setCitaID(Integer)
++ LinkedList<Prescripcion> getPrescripciones()
++ void setPrescripciones(LinkedList<Prescripcion>)
+}
+
+
+class consultorio.admon.MedicoAdmon {
+- ConexionBD conexion
++ LinkedList<Medico> obtenerMedicos()
++ Medico obtenerMedicoPorId(int)
+}
+
+
+class consultorio.controller.admin.ReporteConsultasController {
+- DatePicker datePickerInicio
+- DatePicker datePickerFin
++ void initialize(URL,ResourceBundle)
++ void clicGenerarReporte(ActionEvent)
++ void clicCancelar(ActionEvent)
+}
+
+
+class consultorio.controller.asistente.AsistenteController {
++ void clicPacientes(ActionEvent)
++ void clicCitas(ActionEvent)
++ void clicPerfil(ActionEvent)
++ void clickCerrarSesion(ActionEvent)
+}
+
+class consultorio.controller.admin.AdminController {
++ void clicEspecialidades(ActionEvent)
++ void clicMedicos(ActionEvent)
++ void clickAsistentes(ActionEvent)
++ void clickReportes(ActionEvent)
++ void clicPerfil(ActionEvent)
++ void clickCerrarSesion(ActionEvent)
+}
+
+class consultorio.modelo.Medico {
+- int especialidadID
++ int getEspecialidadID()
++ void setEspecialidadID(int)
++ String getRutaFxml()
+}
+
+
+class consultorio.controller.admin.GestionEspecialidadesController {
+- TextField textFieldID
+- TextField textFieldNombre
+- TextField textFieldDescripcion
+- ComboBox<String> comboBoxEstado
+- TableView<Especialidad> tableViewEspecialidades
+- ListView<String> listViewMedicos
+- TableColumn<Especialidad,Integer> tcId
+- TableColumn<Especialidad,String> tcNombre
+- TableColumn<Especialidad,String> tcDescripcion
+- TableColumn<Especialidad,String> tcEstado
+- UsuarioAdmon usuarioAdmon
+- EspecialidadAdmon especialidadAdmon
++ void clicTabla(MouseEvent)
++ void clicAgregar(ActionEvent)
++ void clicModificar(ActionEvent)
++ void clicActivarDesactivar(ActionEvent)
++ void clicLimpiar(ActionEvent)
++ void initialize(URL,ResourceBundle)
++ void inicializarTabla()
++ void cargarTabla()
++ Boolean camposEstanLlenos(TextField)
+}
+
+
+class consultorio.admon.CitaAdmon {
+- ConexionBD conexion
++ LinkedList<Cita> obtenerCitas()
++ Boolean registrarCita(Cita)
++ Boolean editarCita(Cita)
++ Boolean cancelarCita(Integer)
++ Boolean atenderCita(Integer)
++ Boolean registrarLlegada(Integer,String)
++ Cita obtenerCitaPorId(Integer)
++ LinkedList<Cita> obtenerCitasPorMedico(Integer)
+}
+
+
+class consultorio.modelo.Cita {
+- Integer id
+- Integer pacienteID
+- Integer medicoID
+- Integer asistenteID
+- LocalDateTime fechaHora
+- EstadoCita estado
+- String observaciones
++ Integer getId()
++ void setId(Integer)
++ Integer getPacienteID()
++ void setPacienteID(Integer)
++ Integer getMedicoID()
++ void setMedicoID(Integer)
++ Integer getAsistenteID()
++ void setAsistenteID(Integer)
++ LocalDateTime getFechaHora()
++ void setFechaHora(LocalDateTime)
++ EstadoCita getEstado()
++ void setEstado(EstadoCita)
++ String getObservaciones()
++ void setObservaciones(String)
+}
+
+
+abstract class consultorio.modelo.Persona {
+# Integer id
+# String nombre
+# String telefono
+# String correo
++ String getNombre()
++ void setNombre(String)
++ Integer getId()
++ void setId(Integer)
++ String getTelefono()
++ void setTelefono(String)
++ String getCorreo()
++ void setCorreo(String)
++ String toString()
+}
+
+
+abstract class consultorio.modelo.CatalogoBase {
+# int id
+# String nombre
+# String descripcion
+# boolean estado
++ int getId()
++ void setId(int)
++ String getDescripcion()
++ void setDescripcion(String)
++ String getNombre()
++ void setNombre(String)
++ boolean getEstado()
++ void setEstado(boolean)
++ String toString()
++ String getEstadoTexto()
+}
+
+
+class consultorio.configuracion.ConexionBD {
+- {static} ConexionBD conexionBD
+- ConfiguracionPropiedades configuracion
+- Connection conexion
++ {static} ConexionBD getInstance()
++ ResultSet ejecutarConsulta(String)
++ Boolean ejecutarInstruccion(String)
++ Connection getConexion()
+}
+
+
+class consultorio.modelo.Medicamento {
+}
+
+
+consultorio.modelo.Persona <|-- consultorio.modelo.Usuario
+javafx.fxml.Initializable <|.. consultorio.controller.asistente.GestionPacientesController
+javafx.application.Application <|-- consultorio.ConsultorioApplication
+consultorio.modelo.Usuario <|-- consultorio.modelo.Asistente
+javafx.fxml.Initializable <|.. consultorio.controller.admin.GestionAsistentesController
+javafx.fxml.Initializable <|.. consultorio.controller.medico.HistorialClinicoController
+consultorio.modelo.CatalogoBase <|-- consultorio.modelo.Especialidad
+javafx.fxml.Initializable <|.. consultorio.controller.PerfilUsuarioController
+javafx.fxml.Initializable <|.. consultorio.controller.asistente.GestionCitasController
+consultorio.modelo.Persona <|-- consultorio.modelo.Paciente
+javafx.fxml.Initializable <|.. consultorio.controller.medico.RegistroConsultaController
+javafx.fxml.Initializable <|.. consultorio.controller.medico.AgendaMedicoController
+javafx.fxml.Initializable <|.. consultorio.controller.admin.GestionMedicosController
+consultorio.modelo.Usuario <|-- consultorio.modelo.Admin
+javafx.fxml.Initializable <|.. consultorio.controller.admin.ReporteConsultasController
+consultorio.modelo.Usuario <|-- consultorio.modelo.Medico
+javafx.fxml.Initializable <|.. consultorio.controller.admin.GestionEspecialidadesController
+consultorio.modelo.CatalogoBase <|-- consultorio.modelo.Medicamento
+@enduml

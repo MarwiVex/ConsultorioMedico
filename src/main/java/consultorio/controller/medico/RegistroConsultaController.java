@@ -10,6 +10,7 @@ import consultorio.modelo.Cita;
 import consultorio.modelo.Consulta;
 import consultorio.modelo.Medicamento;
 import consultorio.modelo.Prescripcion;
+import consultorio.servicios.Reporte;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -26,7 +27,9 @@ import javafx.stage.Stage;
 
 import java.net.URL;
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 public class RegistroConsultaController implements Initializable {
@@ -68,6 +71,7 @@ public class RegistroConsultaController implements Initializable {
     private MedicamentoAdmon medicamentoAdmon;
     private ConsultaAdmon consultaAdmon;
     private LinkedList<Prescripcion>prescripciones;
+    private ResourceBundle resources;
 
     public RegistroConsultaController(){
         pacienteAdmon = new PacienteAdmon();
@@ -83,9 +87,9 @@ public class RegistroConsultaController implements Initializable {
             cargarTabla();
             clicLimpiar(null);
 
-            Ventanas.mostrarInfo("Preescripcion agregada");
+            Ventanas.mostrarInfo(resources.getString("consulta.mensaje.prescripcionAgregada"));
         }
-        else{Ventanas.mostrarInfo("Complete todos los campos");}
+        else{Ventanas.mostrarError(resources.getString("error.camposVacios"));}
 
     }
 
@@ -94,9 +98,9 @@ public class RegistroConsultaController implements Initializable {
 
         if(prescripcion != null){
             prescripciones.remove(prescripcion);
-            Ventanas.mostrarInfo("Preescripcion borrada");
+            Ventanas.mostrarInfo(resources.getString("consulta.mensaje.prescripcionBorrada"));
         }else{
-            Ventanas.mostrarError("Seleccionar una preescripcion de la tabla");
+            Ventanas.mostrarError(resources.getString("consulta.error.seleccionarPrescripcion"));
         }
     }
     
@@ -107,18 +111,21 @@ public class RegistroConsultaController implements Initializable {
 
             Boolean guardado = consultaAdmon.registrarConsulta(consulta);
             if (guardado) {
-                Ventanas.mostrarInfo("Consulta guardada");
+                if(Ventanas.mostrarConfirmacion(resources.getString("consulta.confirmar.imprimirReceta"))){
+                    Map parametros = new HashMap();
+                    parametros.put("consultorio_nombre", ConfiguracionPropiedades.getInstance().getNombre());
+                    parametros.put("consulta_id", consultaAdmon.obtenerUltimoId());
+                    Reporte.generarReporte("src/main/resources/reportes/receta_medica.jasper", parametros);
+                }
+                Ventanas.mostrarInfo(resources.getString("consulta.mensaje.guardada"));
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                 stage.close();
             } else {
-                Ventanas.mostrarError("No se pudo guardar la consulta en la base de datos");
+                Ventanas.mostrarError(resources.getString("consulta.error.guardar"));
             }
         } else {
-            Ventanas.mostrarError("Llene todos los campos requeridos");
+            Ventanas.mostrarError(resources.getString("error.camposVacios"));
         }
-    }
-
-    public void clicImprimirReceta(ActionEvent event) {
     }
 
     public void clicLimpiar(ActionEvent event) {
@@ -149,6 +156,7 @@ public class RegistroConsultaController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        this.resources = resources;
         Cita cita = sesionUsuario.getCitaGuardada();
         textFieldCitaID.setText(String.valueOf(cita.getId()));
         textFieldPaciente.setText(pacienteAdmon.obtenerPacientePorId(cita.getPacienteID()).getNombre());
@@ -159,19 +167,19 @@ public class RegistroConsultaController implements Initializable {
     }
 
     public void inicializarTabla() {
-        tcMedicamento = new TableColumn<>("ID Medicamento");
+        tcMedicamento = new TableColumn<>(resources.getString("tabla.idMedicamento"));
         tcMedicamento.setCellValueFactory(new PropertyValueFactory<>("medicamentoID"));
 
-        tcDosis = new TableColumn<>("Dosis");
+        tcDosis = new TableColumn<>(resources.getString("tabla.dosis"));
         tcDosis.setCellValueFactory(new PropertyValueFactory<>("dosis"));
 
-        tcFrecuencia = new TableColumn<>("Frecuencia");
+        tcFrecuencia = new TableColumn<>(resources.getString("tabla.frecuencia"));
         tcFrecuencia.setCellValueFactory(new PropertyValueFactory<>("frecuencia"));
 
-        tcDuracion = new TableColumn<>("Duración");
+        tcDuracion = new TableColumn<>(resources.getString("tabla.duracion"));
         tcDuracion.setCellValueFactory(new PropertyValueFactory<>("duracion"));
 
-        tcIndicaciones = new TableColumn<>("Indicaciones");
+        tcIndicaciones = new TableColumn<>(resources.getString("tabla.indicaciones"));
         tcIndicaciones.setCellValueFactory(new PropertyValueFactory<>("indicaciones"));
 
         tableViewPrescripciones.getColumns().setAll(tcMedicamento, tcDosis, tcFrecuencia, tcDuracion, tcIndicaciones);

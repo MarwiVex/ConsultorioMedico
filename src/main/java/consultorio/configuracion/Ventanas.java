@@ -3,9 +3,11 @@ package consultorio.configuracion;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -15,7 +17,7 @@ import java.util.Optional;
 public class Ventanas {
     public static void cambiarContenidoVentana(Stage stage, String rutaFxml, String titulo) {
         try {
-            FXMLLoader loader = new FXMLLoader(Ventanas.class.getResource(rutaFxml));
+            FXMLLoader loader = new FXMLLoader(Ventanas.class.getResource(rutaFxml), Idioma.getInstance().getBundle());
             Scene scene = new Scene(loader.load());
             stage.setScene(scene);
             stage.setTitle(titulo);
@@ -27,12 +29,22 @@ public class Ventanas {
 
     public static void abrirVentanaModal(String rutaFxml, String titulo) {
         try {
-            FXMLLoader loader = new FXMLLoader(Ventanas.class.getResource(rutaFxml));
+            FXMLLoader loader = new FXMLLoader(Ventanas.class.getResource(rutaFxml), Idioma.getInstance().getBundle());
             Stage stage = new Stage();
             stage.setScene(new Scene(loader.load()));
             stage.setTitle(titulo);
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void cargarVistaEnPanel(StackPane contenedor, String rutaFxml) {
+        try {
+            FXMLLoader loader = new FXMLLoader(Ventanas.class.getResource(rutaFxml), Idioma.getInstance().getBundle());
+            Parent vista = loader.load();
+            contenedor.getChildren().setAll(vista);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -54,7 +66,7 @@ public class Ventanas {
 
     public static boolean mostrarConfirmacion(String mensaje) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Confirmación");
+        alert.setTitle(Idioma.getInstance().get("titulo.confirmacion"));
         alert.setHeaderText(null);
         alert.setContentText(mensaje);
 
@@ -66,11 +78,11 @@ public class Ventanas {
     }
 
     public static void cerrarSesion(ActionEvent actionEvent) {
-        if (Ventanas.mostrarConfirmacion("Confirmar cierre de sesion")) {
+        if (Ventanas.mostrarConfirmacion(Idioma.getInstance().get("ventana.confirmarCerrarSesion"))) {
             SesionUsuario sesionUsuario = SesionUsuario.getInstance();
             sesionUsuario.cerrarSesion();
             Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-            Ventanas.cambiarContenidoVentana(stage, "/fxml/login.fxml", "Iniciar Sesión");
+            Ventanas.cambiarContenidoVentana(stage, "/fxml/login.fxml", Idioma.getInstance().get("login.iniciarSesion"));
         }
     }
 }

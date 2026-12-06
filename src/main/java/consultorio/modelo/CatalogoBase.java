@@ -1,5 +1,7 @@
 package consultorio.modelo;
 
+import consultorio.configuracion.Idioma;
+
 public abstract class CatalogoBase {
     protected int id;
     protected String nombre;
@@ -64,8 +66,8 @@ public abstract class CatalogoBase {
 
     public String getEstadoTexto() {
         if (this.estado) {
-            return "Activo";
+            return Idioma.getInstance().get("opcion.activo");
         }
-        return "Inactivo";
+        return Idioma.getInstance().get("opcion.inactivo");
     }
 }
