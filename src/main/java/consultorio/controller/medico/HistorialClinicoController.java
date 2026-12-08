@@ -1,20 +1,26 @@
 package consultorio.controller.medico;
 
 import consultorio.admon.ConsultaAdmon;
+import consultorio.admon.EspecialidadAdmon;
+import consultorio.admon.MedicoAdmon;
 import consultorio.admon.PacienteAdmon;
 import consultorio.admon.PrescripcionAdmon;
 import consultorio.configuracion.ConfiguracionPropiedades;
 import consultorio.configuracion.Ventanas;
 import consultorio.modelo.Consulta;
+import consultorio.modelo.Medico;
 import consultorio.modelo.Paciente;
 import consultorio.modelo.Prescripcion;
 import consultorio.servicios.Reporte;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
+import javafx.util.Callback;
 
 import java.net.URL;
 import java.time.LocalDate;
@@ -43,13 +49,15 @@ public class HistorialClinicoController implements Initializable {
     @FXML
     private TextArea textAreaDiagnostico;
     @FXML
+    private TextArea textAreaObservaciones;
+    @FXML
     private TableView<Prescripcion> tableViewPrescripciones;
     @FXML
     private ComboBox comboBoxPaciente;
 
     private TableColumn<Consulta, Integer> tcConsultaId;
     private TableColumn<Consulta, LocalDate> tcConsultaFecha;
-    private TableColumn<Consulta, Integer> tcConsultaMedico;
+    private TableColumn<Consulta, String> tcConsultaMedico;
     private TableColumn<Consulta, String> tcConsultaDiagnostico;
     private TableColumn<Consulta, String> tcConsultaTratamiento;
     private TableColumn<Consulta, String> tcConsultaObservaciones;
@@ -63,12 +71,16 @@ public class HistorialClinicoController implements Initializable {
     private PacienteAdmon pacienteAdmon;
     private ConsultaAdmon consultaAdmon;
     private PrescripcionAdmon prescripcionAdmon;
+    private MedicoAdmon medicoAdmon;
+    private EspecialidadAdmon especialidadAdmon;
     private ResourceBundle resources;
 
     public HistorialClinicoController(){
         pacienteAdmon = new PacienteAdmon();
         consultaAdmon = new ConsultaAdmon();
         prescripcionAdmon = new PrescripcionAdmon();
+        medicoAdmon = new MedicoAdmon();
+        especialidadAdmon = new EspecialidadAdmon();
     }
 
     public void clicBuscar(ActionEvent event) {
@@ -89,6 +101,7 @@ public class HistorialClinicoController implements Initializable {
                 tableViewPrescripciones.getItems().clear();
                 textAreaDiagnostico.clear();
                 textAreaSintomas.clear();
+                textAreaObservaciones.clear();
                 return;
             }
         }
@@ -106,6 +119,7 @@ public class HistorialClinicoController implements Initializable {
         tableViewPrescripciones.getItems().clear();
         textAreaDiagnostico.clear();
         textAreaSintomas.clear();
+        textAreaObservaciones.clear();
     }
 
     public void clicLimpiar(ActionEvent event) {
@@ -120,6 +134,7 @@ public class HistorialClinicoController implements Initializable {
         tableViewPrescripciones.getItems().clear();
         textAreaDiagnostico.clear();
         textAreaSintomas.clear();
+        textAreaObservaciones.clear();
     }
 
     public void clicTablaConsultas(MouseEvent event) {
@@ -128,6 +143,23 @@ public class HistorialClinicoController implements Initializable {
             cargarTablaPrescripciones(consulta);
             textAreaDiagnostico.setText(consulta.getDiagnostico());
             textAreaSintomas.setText(consulta.getSintomas());
+            textAreaObservaciones.setText(consulta.getObservaciones() != null ? consulta.getObservaciones() : "");
+        }
+    }
+
+    public void clicGuardarSeguimiento(ActionEvent event) {
+        Consulta consulta = tableViewConsultas.getSelectionModel().getSelectedItem();
+        if (consulta == null) {
+            Ventanas.mostrarError(resources.getString("historial.error.seleccionarConsulta"));
+            return;
+        }
+        String nuevasObservaciones = textAreaObservaciones.getText();
+        if (consultaAdmon.actualizarObservaciones(consulta.getId(), nuevasObservaciones)) {
+            consulta.setObservaciones(nuevasObservaciones);
+            tableViewConsultas.refresh();
+            Ventanas.mostrarInfo(resources.getString("historial.mensaje.seguimientoGuardado"));
+        } else {
+            Ventanas.mostrarError(resources.getString("historial.error.seguimiento"));
         }
     }
 
@@ -168,8 +200,19 @@ public class HistorialClinicoController implements Initializable {
         tcConsultaFecha = new TableColumn<>(resources.getString("comun.fecha.prompt"));
         tcConsultaFecha.setCellValueFactory(new PropertyValueFactory<>("fecha"));
 
-        tcConsultaMedico = new TableColumn<>(resources.getString("tabla.idMedico"));
-        tcConsultaMedico.setCellValueFactory(new PropertyValueFactory<>("medicoID"));
+        tcConsultaMedico = new TableColumn<>(resources.getString("tabla.medico"));
+        tcConsultaMedico.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Consulta, String>, ObservableValue<String>>() {
+            @Override
+            public ObservableValue<String> call(TableColumn.CellDataFeatures<Consulta, String> param) {
+                Integer medicoID = param.getValue().getMedicoID();
+                Medico medico = medicoAdmon.obtenerMedicoPorId(medicoID);
+                if (medico != null) {
+                    String especialidad = especialidadAdmon.obtenerNombrePorId(medico.getEspecialidadID());
+                    return new SimpleStringProperty(medico.getNombre() + " (" + especialidad + ")");
+                }
+                return new SimpleStringProperty("-");
+            }
+        });
 
         tcConsultaDiagnostico = new TableColumn<>(resources.getString("tabla.diagnostico"));
         tcConsultaDiagnostico.setCellValueFactory(new PropertyValueFactory<>("diagnostico"));

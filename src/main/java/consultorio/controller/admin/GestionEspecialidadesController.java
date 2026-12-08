@@ -155,7 +155,7 @@ public class GestionEspecialidadesController implements Initializable {
 
     public void cargarTabla(){
         try{
-            tableViewEspecialidades.getItems().setAll(especialidadAdmon.obtenerEspecialidadesActivas());
+            tableViewEspecialidades.getItems().setAll(especialidadAdmon.obtenerEspecialidades());
         } catch (Exception e) {
             System.err.println("error al cargar tabla");
         }

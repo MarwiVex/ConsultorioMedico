@@ -1,0 +1,116 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="RecetaMedica" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="05c73456-7890-4123-cdef-012345678912">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="ConsultorioDB"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="consulta_id" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[1]]></defaultValueExpression>
+	</parameter>
+	<parameter name="consultorio_nombre" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Consultorio Central"]]></defaultValueExpression>
+	</parameter>
+	<query language="SQL"><![CDATA[SELECT 
+    c.id AS consulta_id,
+    c.fecha,
+    p.nombre AS paciente,
+    u.nombre AS medico,
+    COALESCE(e.nombre, 'Medicina General') AS especialidad,
+    m.nombre AS medicamento,
+    pr.dosis,
+    pr.frecuencia,
+    pr.duracion,
+    pr.indicaciones
+FROM consultas c
+INNER JOIN pacientes p ON c.paciente_id = p.id
+INNER JOIN usuarios u ON c.medico_id = u.id
+LEFT JOIN especialidades e ON u.especialidad_id = e.id
+INNER JOIN prescripciones pr ON c.id = pr.consulta_id
+INNER JOIN medicamentos m ON pr.medicamento_id = m.id
+WHERE c.id = $P{consulta_id}]]></query>
+	<field name="consulta_id" class="java.lang.Integer"/>
+	<field name="fecha" class="java.lang.String"/>
+	<field name="paciente" class="java.lang.String"/>
+	<field name="medico" class="java.lang.String"/>
+	<field name="especialidad" class="java.lang.String"/>
+	<field name="medicamento" class="java.lang.String"/>
+	<field name="dosis" class="java.lang.String"/>
+	<field name="frecuencia" class="java.lang.String"/>
+	<field name="duracion" class="java.lang.String"/>
+	<field name="indicaciones" class="java.lang.String"/>
+	<title height="110">
+		<element kind="textField" uuid="5cde6789-5678-4901-abcd-789012345678" x="0" y="5" width="555" height="26" fontSize="18.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$P{consultorio_nombre}]]></expression>
+		</element>
+		<element kind="staticText" uuid="6def7890-6789-4012-bcde-890123456789" x="0" y="32" width="555" height="18" fontSize="12.0" bold="true" italic="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[RECETA MÉDICA]]></text>
+		</element>
+		<element kind="textField" uuid="7ef08901-7890-4123-cdef-901234567890" x="0" y="60" width="350" height="20" fontSize="10.0" bold="true" vTextAlign="Middle">
+			<expression><![CDATA["Médico: Dr(a). " + $F{medico} + "  (" + $F{especialidad} + ")"]]></expression>
+		</element>
+		<element kind="textField" uuid="8f019012-8901-4234-def0-012345678901" x="350" y="60" width="205" height="20" fontSize="10.0" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Fecha: " + $F{fecha}]]></expression>
+		</element>
+		<element kind="textField" uuid="90120123-9012-4345-ef01-123456789012" x="0" y="82" width="555" height="20" fontSize="10.0" bold="true" vTextAlign="Middle">
+			<expression><![CDATA["Paciente: " + $F{paciente}]]></expression>
+		</element>
+	</title>
+	<columnHeader height="28">
+		<element kind="staticText" uuid="a1231234-0123-4456-f012-234567890123" x="0" y="0" width="130" height="24" fontSize="10.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<box>
+				<bottomPen lineWidth="1.0"/>
+			</box>
+			<text><![CDATA[Medicamento]]></text>
+		</element>
+		<element kind="staticText" uuid="b2342345-1234-4567-0123-345678901234" x="130" y="0" width="80" height="24" fontSize="10.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<box>
+				<bottomPen lineWidth="1.0"/>
+			</box>
+			<text><![CDATA[Dosis]]></text>
+		</element>
+		<element kind="staticText" uuid="c3453456-2345-4678-1234-456789012345" x="210" y="0" width="95" height="24" fontSize="10.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<box>
+				<bottomPen lineWidth="1.0"/>
+			</box>
+			<text><![CDATA[Frecuencia]]></text>
+		</element>
+		<element kind="staticText" uuid="d4564567-3456-4789-2345-567890123456" x="305" y="0" width="90" height="24" fontSize="10.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<box>
+				<bottomPen lineWidth="1.0"/>
+			</box>
+			<text><![CDATA[Duración]]></text>
+		</element>
+		<element kind="staticText" uuid="e5675678-4567-4890-3456-678901234567" x="395" y="0" width="160" height="24" fontSize="10.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<box>
+				<bottomPen lineWidth="1.0"/>
+			</box>
+			<text><![CDATA[Indicaciones]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="24">
+			<element kind="textField" uuid="f6786789-5678-4901-4567-789012345678" x="0" y="2" width="130" height="20" fontSize="9.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{medicamento}]]></expression>
+			</element>
+			<element kind="textField" uuid="07897890-6789-4012-5678-890123456789" x="130" y="2" width="80" height="20" fontSize="9.0" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{dosis}]]></expression>
+			</element>
+			<element kind="textField" uuid="189a8901-7890-4123-6789-901234567890" x="210" y="2" width="95" height="20" fontSize="9.0" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{frecuencia}]]></expression>
+			</element>
+			<element kind="textField" uuid="29ab9012-8901-4234-789a-012345678901" x="305" y="2" width="90" height="20" fontSize="9.0" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{duracion}]]></expression>
+			</element>
+			<element kind="textField" uuid="3abc0123-9012-4345-89ab-123456789012" x="395" y="2" width="160" height="20" fontSize="9.0" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{indicaciones}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<summary height="110">
+		<element kind="line" uuid="4bcd1234-0123-4456-9abc-234567890123" x="180" y="55" width="200" height="1"/>
+		<element kind="textField" uuid="5cde2345-1234-4567-abcd-345678901234" x="130" y="60" width="300" height="18" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA["Dr(a). " + $F{medico}]]></expression>
+		</element>
+		<element kind="staticText" uuid="6def3456-2345-4678-bcde-456789012345" x="130" y="80" width="300" height="16" fontSize="9.0" italic="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Firma del Médico]]></text>
+		</element>
+	</summary>
+</jasperReport>

@@ -1,5 +1,6 @@
 package consultorio.controller.admin;
 
+import consultorio.configuracion.Ventanas;
 import consultorio.servicios.Reporte;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -25,6 +26,8 @@ public class ReporteConsultasController implements Initializable {
     @FXML
     private Button buttonCancelar;
 
+    private ResourceBundle resources;
+
     public ReporteConsultasController() {
     }
 
@@ -32,13 +35,20 @@ public class ReporteConsultasController implements Initializable {
         LocalDate inicio = datePickerInicio.getValue();
         LocalDate fin = datePickerFin.getValue();
 
-        if(inicio !=null && fin!=null){
-            Map parametros = new HashMap();
-            parametros.put("fechaInicio", inicio.toString());
-            parametros.put("fechaFin", fin.toString());
-
-            Reporte.generarReporte("src/main/resources/reportes/resumen_consultas.jasper", parametros);
+        if (inicio == null || fin == null) {
+            Ventanas.mostrarError(resources.getString("error.camposVacios"));
+            return;
         }
+        if (inicio.isAfter(fin)) {
+            Ventanas.mostrarError(resources.getString("reporteConsultas.error.rangoFechas"));
+            return;
+        }
+
+        Map parametros = new HashMap();
+        parametros.put("fechaInicio", inicio.toString());
+        parametros.put("fechaFin", fin.toString());
+
+        Reporte.generarReporte("src/main/resources/reportes/resumen_consultas.jasper", parametros);
     }
 
     public void clicCancelar(ActionEvent event) {
@@ -48,5 +58,6 @@ public class ReporteConsultasController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        this.resources = resources;
     }
 }

@@ -1,0 +1,98 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="AgendaDiaria" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e3a51234-5678-4901-abcd-ef0123456789">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="ConsultorioDB"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="fecha" class="java.lang.String">
+		<defaultValueExpression><![CDATA["2026-11-30"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="medico_id" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[0]]></defaultValueExpression>
+	</parameter>
+	<query language="SQL"><![CDATA[SELECT 
+    substr(c.fecha_hora, 12, 5) AS hora,
+    p.nombre AS paciente,
+    u.nombre AS medico,
+    COALESCE(e.nombre, 'Sin especialidad') AS especialidad,
+    CASE c.estado 
+        WHEN 1 THEN 'PROGRAMADA'
+        WHEN 2 THEN 'ATENDIDA'
+        WHEN 3 THEN 'CANCELADA'
+        ELSE 'OTRO'
+    END AS estado
+FROM citas c
+INNER JOIN pacientes p ON c.paciente_id = p.id
+INNER JOIN usuarios u ON c.medico_id = u.id
+LEFT JOIN especialidades e ON u.especialidad_id = e.id
+WHERE substr(c.fecha_hora, 1, 10) = $P{fecha}
+  AND (COALESCE($P{medico_id}, 0) = 0 OR c.medico_id = $P{medico_id})
+ORDER BY c.fecha_hora ASC]]></query>
+	<field name="hora" class="java.lang.String"/>
+	<field name="paciente" class="java.lang.String"/>
+	<field name="medico" class="java.lang.String"/>
+	<field name="especialidad" class="java.lang.String"/>
+	<field name="estado" class="java.lang.String"/>
+	<title height="65">
+		<element kind="textField" uuid="a1234567-89ab-cdef-0123-456789abcdef" x="0" y="5" width="555" height="28" fontSize="18.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA["Agenda de Citas del Día"]]></expression>
+		</element>
+		<element kind="textField" uuid="b2345678-9abc-def0-1234-56789abcdef0" x="0" y="35" width="555" height="20" fontSize="11.0" italic="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA["Fecha: " + $P{fecha}]]></expression>
+		</element>
+	</title>
+	<columnHeader height="30">
+		<element kind="staticText" uuid="c3456789-abcd-ef01-2345-6789abcdef01" x="0" y="0" width="60" height="25" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box>
+				<bottomPen lineWidth="1.0"/>
+			</box>
+			<text><![CDATA[Hora]]></text>
+		</element>
+		<element kind="staticText" uuid="d456789a-bcde-f012-3456-789abcdef012" x="60" y="0" width="145" height="25" fontSize="10.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<box>
+				<bottomPen lineWidth="1.0"/>
+			</box>
+			<text><![CDATA[Paciente]]></text>
+		</element>
+		<element kind="staticText" uuid="e56789ab-cdef-0123-4567-89abcdef0123" x="205" y="0" width="140" height="25" fontSize="10.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<box>
+				<bottomPen lineWidth="1.0"/>
+			</box>
+			<text><![CDATA[Médico]]></text>
+		</element>
+		<element kind="staticText" uuid="f6789abc-def0-1234-5678-9abcdef01234" x="345" y="0" width="110" height="25" fontSize="10.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<box>
+				<bottomPen lineWidth="1.0"/>
+			</box>
+			<text><![CDATA[Especialidad]]></text>
+		</element>
+		<element kind="staticText" uuid="0789abcd-ef01-2345-6789-abcdef012345" x="455" y="0" width="100" height="25" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box>
+				<bottomPen lineWidth="1.0"/>
+			</box>
+			<text><![CDATA[Estado]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="24">
+			<element kind="textField" uuid="189abcde-f012-3456-789a-bcdef0123456" x="0" y="2" width="60" height="20" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{hora}]]></expression>
+			</element>
+			<element kind="textField" uuid="29abcdef-0123-4567-89ab-cdef01234567" x="60" y="2" width="145" height="20" fontSize="9.0" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{paciente}]]></expression>
+			</element>
+			<element kind="textField" uuid="3abcdef0-1234-5678-9abc-def012345678" x="205" y="2" width="140" height="20" fontSize="9.0" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{medico}]]></expression>
+			</element>
+			<element kind="textField" uuid="4bcdef01-2345-6789-abcd-ef0123456789" x="345" y="2" width="110" height="20" fontSize="9.0" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{especialidad}]]></expression>
+			</element>
+			<element kind="textField" uuid="5cdef012-3456-789a-bcde-f0123456789a" x="455" y="2" width="100" height="20" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{estado}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="30">
+		<element kind="textField" uuid="6def0123-4567-89ab-cdef-0123456789ab" x="450" y="5" width="105" height="20" fontSize="9.0" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Página " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+</jasperReport>

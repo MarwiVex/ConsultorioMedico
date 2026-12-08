@@ -94,7 +94,13 @@ public class GestionCitasController implements Initializable {
         textFieldID.setText(String.valueOf(cita.getId()));
         datePickerFecha.setValue(cita.getFechaHora().toLocalDate());
         comboBoxHora.getSelectionModel().select(cita.getFechaHora().toLocalTime().toString());
-        comboBoxEstado.getSelectionModel().select(cita.getEstado().ordinal());
+        if (cita.getEstado() == EstadoCita.PROGRAMADA) {
+            comboBoxEstado.getSelectionModel().select(resources.getString("estadoCita.programada"));
+        } else if (cita.getEstado() == EstadoCita.CANCELADA) {
+            comboBoxEstado.getSelectionModel().select(resources.getString("estadoCita.cancelada"));
+        } else {
+            comboBoxEstado.getSelectionModel().clearSelection();
+        }
         textFieldObservaciones.setText(cita.getObservaciones());
 
         for (Paciente paciente : comboBoxPaciente.getItems()) {
@@ -208,7 +214,16 @@ public class GestionCitasController implements Initializable {
             }
             if(ConfiguracionPropiedades.getInstance().getDiasAtencion().contains(diaEspanol)){
                 if(!datePickerFecha.getValue().isBefore(LocalDate.now())){
-                    Cita cita = new Cita(Integer.valueOf(textFieldID.getText()), comboBoxPaciente.getSelectionModel().getSelectedItem().getId(), comboBoxMedico.getSelectionModel().getSelectedItem().getId(), sesionUsuario.getUsuarioLogueado().getId(), LocalDateTime.of(datePickerFecha.getValue(), LocalTime.parse(comboBoxHora.getSelectionModel().getSelectedItem())), EstadoCita.values()[comboBoxEstado.getSelectionModel().getSelectedIndex()], textFieldObservaciones.getText());
+                    Cita citaActual = citaAdmon.obtenerCitaPorId(Integer.valueOf(textFieldID.getText()));
+                    if (citaActual != null && citaActual.getEstado() == EstadoCita.ATENDIDA) {
+                        Ventanas.mostrarError(resources.getString("citas.error.modificar"));
+                        return;
+                    }
+                    EstadoCita estadoSeleccionado = EstadoCita.PROGRAMADA;
+                    if (comboBoxEstado.getSelectionModel().getSelectedItem().equals(resources.getString("estadoCita.cancelada"))) {
+                        estadoSeleccionado = EstadoCita.CANCELADA;
+                    }
+                    Cita cita = new Cita(Integer.valueOf(textFieldID.getText()), comboBoxPaciente.getSelectionModel().getSelectedItem().getId(), comboBoxMedico.getSelectionModel().getSelectedItem().getId(), sesionUsuario.getUsuarioLogueado().getId(), LocalDateTime.of(datePickerFecha.getValue(), LocalTime.parse(comboBoxHora.getSelectionModel().getSelectedItem())), estadoSeleccionado, textFieldObservaciones.getText());
                     Boolean editado = citaAdmon.editarCita(cita);
 
                     if(editado){

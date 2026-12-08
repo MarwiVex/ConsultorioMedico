@@ -123,9 +123,15 @@ public class AgendaMedicoController implements Initializable {
     }
 
     public void clicAtenderCita(ActionEvent event) {
-        if(tableViewCitas.getSelectionModel().getSelectedItem()!=null){
-            sesionUsuario.setCitaGuardada((Cita)tableViewCitas.getSelectionModel().getSelectedItem());
+        Cita citaSeleccionada = tableViewCitas.getSelectionModel().getSelectedItem();
+        if (citaSeleccionada != null) {
+            if (citaSeleccionada.getEstado() != EstadoCita.PROGRAMADA) {
+                Ventanas.mostrarError(resources.getString("agendaMedico.error.citaNoProgramada"));
+                return;
+            }
+            sesionUsuario.setCitaGuardada(citaSeleccionada);
             Ventanas.abrirVentanaModal("/fxml/medico/registroConsulta.fxml", resources.getString("titulo.atenderConsulta"));
+            cargarTabla();
         } else {
             Ventanas.mostrarError(resources.getString("agendaMedico.error.seleccionarCita"));
         }

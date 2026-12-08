@@ -98,6 +98,7 @@ public class RegistroConsultaController implements Initializable {
 
         if(prescripcion != null){
             prescripciones.remove(prescripcion);
+            cargarTabla();
             Ventanas.mostrarInfo(resources.getString("consulta.mensaje.prescripcionBorrada"));
         }else{
             Ventanas.mostrarError(resources.getString("consulta.error.seleccionarPrescripcion"));
@@ -114,7 +115,7 @@ public class RegistroConsultaController implements Initializable {
                 if(Ventanas.mostrarConfirmacion(resources.getString("consulta.confirmar.imprimirReceta"))){
                     Map parametros = new HashMap();
                     parametros.put("consultorio_nombre", ConfiguracionPropiedades.getInstance().getNombre());
-                    parametros.put("consulta_id", consultaAdmon.obtenerUltimoId());
+                    parametros.put("consulta_id", consulta.getId());
                     Reporte.generarReporte("src/main/resources/reportes/receta_medica.jasper", parametros);
                 }
                 Ventanas.mostrarInfo(resources.getString("consulta.mensaje.guardada"));

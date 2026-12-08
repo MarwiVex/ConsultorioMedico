@@ -3,6 +3,7 @@ package consultorio.admon;
 import consultorio.configuracion.ConexionBD;
 import consultorio.modelo.Consulta;
 
+import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -20,17 +21,59 @@ public class ConsultaAdmon {
         String sql = String.format("INSERT INTO consultas (cita_id, paciente_id, medico_id, fecha, sintomas, diagnostico, observaciones, tratamiento) VALUES (%d, %d, %d, '%s', '%s', '%s', '%s', '%s');",
                 consulta.getCitaID(), consulta.getPacienteID(), consulta.getMedicoID(), fecha, sintomas, consulta.getDiagnostico(), observaciones, tratamiento);
 
-        if (conexion.ejecutarInstruccion(sql)) {
-            int consultaId = obtenerUltimoId();
-            if (consultaId != -1 && consulta.getPrescripciones() != null && !consulta.getPrescripciones().isEmpty()) {
-                PrescripcionAdmon prescripcionAdmon = new PrescripcionAdmon();
-                prescripcionAdmon.registrarPrescripciones(consulta.getPrescripciones(), consultaId);
+        Connection conn = conexion.getConexion();
+        try {
+            conn.setAutoCommit(false);
+
+            if (!conexion.ejecutarInstruccion(sql)) {
+                conn.rollback();
+                return false;
             }
+
+            int consultaId = obtenerUltimoId();
+            if (consultaId == -1) {
+                conn.rollback();
+                return false;
+            }
+            consulta.setId(consultaId);
+
+            if (consulta.getPrescripciones() != null && !consulta.getPrescripciones().isEmpty()) {
+                PrescripcionAdmon prescripcionAdmon = new PrescripcionAdmon();
+                if (!prescripcionAdmon.registrarPrescripciones(consulta.getPrescripciones(), consultaId)) {
+                    conn.rollback();
+                    return false;
+                }
+            }
+
             CitaAdmon citaAdmon = new CitaAdmon();
-            citaAdmon.atenderCita(consulta.getCitaID());
+            if (!citaAdmon.atenderCita(consulta.getCitaID())) {
+                conn.rollback();
+                return false;
+            }
+
+            conn.commit();
             return true;
+        } catch (SQLException e) {
+            System.err.println(e.getMessage());
+            try {
+                conn.rollback();
+            } catch (SQLException ex) {
+                System.err.println(ex.getMessage());
+            }
+            return false;
+        } finally {
+            try {
+                conn.setAutoCommit(true);
+            } catch (SQLException e) {
+                System.err.println(e.getMessage());
+            }
         }
-        return false;
+    }
+
+    public Boolean actualizarObservaciones(int id, String observaciones) {
+        String obs = observaciones != null ? observaciones : "";
+        String sql = String.format("UPDATE consultas SET observaciones = '%s' WHERE id = %d;", obs, id);
+        return conexion.ejecutarInstruccion(sql);
     }
 
     public int obtenerUltimoId() {

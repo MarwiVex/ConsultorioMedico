@@ -46,12 +46,15 @@
          </font>
       </Label>
       <Label layoutX="25.0" layoutY="380.0" text="%comun.sintomas" />
-      <TextArea fx:id="textAreaSintomas" editable="false" layoutX="95.0" layoutY="375.0" prefHeight="45.0" prefWidth="330.0" />
-      <Label layoutX="440.0" layoutY="380.0" text="%comun.diagnostico" />
-      <TextArea fx:id="textAreaDiagnostico" editable="false" layoutX="525.0" layoutY="375.0" prefHeight="45.0" prefWidth="330.0" />
+      <TextArea fx:id="textAreaSintomas" editable="false" layoutX="90.0" layoutY="375.0" prefHeight="45.0" prefWidth="185.0" />
+      <Label layoutX="285.0" layoutY="380.0" text="%comun.diagnostico" />
+      <TextArea fx:id="textAreaDiagnostico" editable="false" layoutX="360.0" layoutY="375.0" prefHeight="45.0" prefWidth="195.0" />
+      <Label layoutX="565.0" layoutY="380.0" text="%historial.seguimiento" />
+      <TextArea fx:id="textAreaObservaciones" layoutX="655.0" layoutY="375.0" prefHeight="45.0" prefWidth="200.0" />
       <TableView fx:id="tableViewPrescripciones" layoutX="25.0" layoutY="430.0" prefHeight="145.0" prefWidth="830.0" />
       <ButtonBar layoutX="25.0" layoutY="582.0" prefHeight="40.0" prefWidth="830.0">
          <buttons>
+            <Button mnemonicParsing="false" onAction="#clicGuardarSeguimiento" text="%historial.guardarSeguimiento" />
             <Button mnemonicParsing="false" onAction="#clicImprimirHistorial" text="%historial.imprimirHistorial" />
             <Button mnemonicParsing="false" onAction="#clicImprimirReceta" text="%historial.imprimirReceta" />
          </buttons>

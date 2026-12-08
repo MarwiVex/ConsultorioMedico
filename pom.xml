@@ -78,7 +78,7 @@
     </dependencies>
     <build>
         <plugins>
-            <!-- Compilador actualizado a Java 21 (en tu pom original estaba en 9) -->
+            <!-- Compilador actualizado a Java 21 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -99,7 +99,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <!-- Ajusta el paquete si mueves HelloApplication a consultorio -->
-                            <mainClass>com.example.consultoriomedico/consultorio.HelloApplication</mainClass>
+                            <mainClass>com.example.consultoriomedico/consultorio.ConsultorioApplication</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>
