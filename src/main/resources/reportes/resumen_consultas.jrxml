@@ -14,7 +14,13 @@
     p.nombre AS paciente,
     u.nombre AS medico,
     COALESCE(e.nombre, 'Sin especialidad') AS especialidad,
-    c.diagnostico
+    c.diagnostico,
+    (SELECT COUNT(*) FROM consultas WHERE fecha BETWEEN $P{fechaInicio} AND $P{fechaFin}) AS total_consultas,
+    (SELECT COUNT(DISTINCT paciente_id) FROM consultas WHERE fecha BETWEEN $P{fechaInicio} AND $P{fechaFin}) AS pacientes_atendidos,
+    (SELECT COUNT(*) FROM citas WHERE substr(fecha_hora, 1, 10) BETWEEN $P{fechaInicio} AND $P{fechaFin} AND estado = 2) AS citas_atendidas,
+    (SELECT COUNT(*) FROM citas WHERE substr(fecha_hora, 1, 10) BETWEEN $P{fechaInicio} AND $P{fechaFin} AND estado = 3) AS citas_canceladas,
+    COALESCE((SELECT GROUP_CONCAT(res, ', ') FROM (SELECT u2.nombre || ': ' || COUNT(*) AS res FROM consultas c2 INNER JOIN usuarios u2 ON c2.medico_id = u2.id WHERE c2.fecha BETWEEN $P{fechaInicio} AND $P{fechaFin} GROUP BY u2.id, u2.nombre ORDER BY COUNT(*) DESC)), 'Ninguna') AS por_medico,
+    COALESCE((SELECT GROUP_CONCAT(res, ', ') FROM (SELECT COALESCE(e2.nombre, 'Sin especialidad') || ': ' || COUNT(*) AS res FROM consultas c2 INNER JOIN usuarios u2 ON c2.medico_id = u2.id LEFT JOIN especialidades e2 ON u2.especialidad_id = e2.id WHERE c2.fecha BETWEEN $P{fechaInicio} AND $P{fechaFin} GROUP BY e2.id, e2.nombre ORDER BY COUNT(*) DESC)), 'Ninguna') AS por_especialidad
 FROM consultas c
 INNER JOIN pacientes p ON c.paciente_id = p.id
 INNER JOIN usuarios u ON c.medico_id = u.id
@@ -27,6 +33,12 @@ ORDER BY c.fecha ASC]]></query>
 	<field name="medico" class="java.lang.String"/>
 	<field name="especialidad" class="java.lang.String"/>
 	<field name="diagnostico" class="java.lang.String"/>
+	<field name="total_consultas" class="java.lang.Integer"/>
+	<field name="pacientes_atendidos" class="java.lang.Integer"/>
+	<field name="citas_atendidas" class="java.lang.Integer"/>
+	<field name="citas_canceladas" class="java.lang.Integer"/>
+	<field name="por_medico" class="java.lang.String"/>
+	<field name="por_especialidad" class="java.lang.String"/>
 	<title height="65">
 		<element kind="textField" uuid="b194cf21-9311-412f-9812-78d10459a912" x="0" y="5" width="555" height="28" fontSize="18.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA["Resumen General de Consultas"]]></expression>
@@ -95,6 +107,30 @@ ORDER BY c.fecha ASC]]></query>
 			</element>
 		</band>
 	</detail>
+	<summary height="125">
+		<element kind="line" uuid="8a1b2c3d-4e5f-4012-9345-111111111111" x="0" y="6" width="555" height="1"/>
+		<element kind="staticText" uuid="8a1b2c3d-4e5f-4012-9345-222222222222" x="0" y="12" width="555" height="18" fontSize="11.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Resumen del Periodo]]></text>
+		</element>
+		<element kind="textField" uuid="8a1b2c3d-4e5f-4012-9345-333333333333" x="0" y="34" width="275" height="18" fontSize="9.5" vTextAlign="Middle">
+			<expression><![CDATA["Total de consultas realizadas: " + ($F{total_consultas} != null ? $F{total_consultas} : 0)]]></expression>
+		</element>
+		<element kind="textField" uuid="8a1b2c3d-4e5f-4012-9345-444444444444" x="280" y="34" width="275" height="18" fontSize="9.5" vTextAlign="Middle">
+			<expression><![CDATA["Pacientes atendidos: " + ($F{pacientes_atendidos} != null ? $F{pacientes_atendidos} : 0)]]></expression>
+		</element>
+		<element kind="textField" uuid="8a1b2c3d-4e5f-4012-9345-555555555555" x="0" y="54" width="275" height="18" fontSize="9.5" vTextAlign="Middle">
+			<expression><![CDATA["Citas atendidas: " + ($F{citas_atendidas} != null ? $F{citas_atendidas} : 0)]]></expression>
+		</element>
+		<element kind="textField" uuid="8a1b2c3d-4e5f-4012-9345-666666666666" x="280" y="54" width="275" height="18" fontSize="9.5" vTextAlign="Middle">
+			<expression><![CDATA["Citas canceladas: " + ($F{citas_canceladas} != null ? $F{citas_canceladas} : 0)]]></expression>
+		</element>
+		<element kind="textField" uuid="8a1b2c3d-4e5f-4012-9345-777777777777" x="0" y="76" width="555" height="20" fontSize="9.5" textAdjust="StretchHeight" vTextAlign="Top">
+			<expression><![CDATA["Consultas por médico: " + ($F{por_medico} != null ? $F{por_medico} : "Ninguna")]]></expression>
+		</element>
+		<element kind="textField" uuid="8a1b2c3d-4e5f-4012-9345-888888888888" x="0" y="98" width="555" height="20" fontSize="9.5" textAdjust="StretchHeight" vTextAlign="Top">
+			<expression><![CDATA["Consultas por especialidad: " + ($F{por_especialidad} != null ? $F{por_especialidad} : "Ninguna")]]></expression>
+		</element>
+	</summary>
 	<pageFooter height="30">
 		<element kind="textField" uuid="7a4b5c6d-7e8f-4012-9345-0123456789ab" x="450" y="5" width="105" height="20" fontSize="9.0" hTextAlign="Right" vTextAlign="Middle">
 			<expression><![CDATA["Página " + $V{PAGE_NUMBER}]]></expression>

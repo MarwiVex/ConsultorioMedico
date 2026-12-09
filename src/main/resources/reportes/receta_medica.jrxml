@@ -14,17 +14,17 @@
     p.nombre AS paciente,
     u.nombre AS medico,
     COALESCE(e.nombre, 'Medicina General') AS especialidad,
-    m.nombre AS medicamento,
-    pr.dosis,
-    pr.frecuencia,
-    pr.duracion,
-    pr.indicaciones
+    COALESCE(m.nombre, 'Sin medicamentos prescritos') AS medicamento,
+    COALESCE(pr.dosis, '') AS dosis,
+    COALESCE(pr.frecuencia, '') AS frecuencia,
+    COALESCE(pr.duracion, '') AS duracion,
+    COALESCE(pr.indicaciones, '') AS indicaciones
 FROM consultas c
 INNER JOIN pacientes p ON c.paciente_id = p.id
 INNER JOIN usuarios u ON c.medico_id = u.id
 LEFT JOIN especialidades e ON u.especialidad_id = e.id
-INNER JOIN prescripciones pr ON c.id = pr.consulta_id
-INNER JOIN medicamentos m ON pr.medicamento_id = m.id
+LEFT JOIN prescripciones pr ON c.id = pr.consulta_id
+LEFT JOIN medicamentos m ON pr.medicamento_id = m.id
 WHERE c.id = $P{consulta_id}]]></query>
 	<field name="consulta_id" class="java.lang.Integer"/>
 	<field name="fecha" class="java.lang.String"/>

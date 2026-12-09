@@ -62,7 +62,7 @@ public class GestionEspecialidadesController implements Initializable {
         nombres = usuarioAdmon.obtenerNombresMedicosPorEspecialidad(especialidad.getId());
         listViewMedicos.getItems().setAll(nombres);
         if(nombres.isEmpty()){
-            listViewMedicos.getItems().setAll(String.format("No hay medicos en %s", especialidad.getNombre()));
+            listViewMedicos.getItems().setAll(String.format(resources.getString("especialidades.sinMedicos"), especialidad.getNombre()));
         }
     }
 
