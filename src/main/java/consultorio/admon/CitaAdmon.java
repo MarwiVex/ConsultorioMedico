@@ -44,14 +44,16 @@ public class CitaAdmon {
     public Boolean registrarCita(Cita cita) {
         int estado = cita.getEstado().ordinal() + 1;
         String fechaHora = cita.getFechaHora().toString().replace("T", " ");
-        String sql = String.format("INSERT INTO citas (paciente_id, medico_id, asistente_id, fecha_hora, estado, observaciones) VALUES (%d, %d, %d, '%s', %d, '%s');", cita.getPacienteID(), cita.getMedicoID(), cita.getAsistenteID(), fechaHora, estado, cita.getObservaciones());
+        String observaciones = cita.getObservaciones() != null ? cita.getObservaciones() : "";
+        String sql = String.format("INSERT INTO citas (paciente_id, medico_id, asistente_id, fecha_hora, estado, observaciones) VALUES (%d, %d, %d, '%s', %d, '%s');", cita.getPacienteID(), cita.getMedicoID(), cita.getAsistenteID(), fechaHora, estado, observaciones);
         return conexion.ejecutarInstruccion(sql);
     }
 
     public Boolean editarCita(Cita cita) {
         int estado = cita.getEstado().ordinal() + 1;
         String fechaHora = cita.getFechaHora().toString().replace("T", " ");
-        String sql = String.format("UPDATE citas SET paciente_id = %d, medico_id = %d, fecha_hora = '%s', estado = %d, observaciones = '%s' WHERE id = %d;", cita.getPacienteID(), cita.getMedicoID(), fechaHora, estado, cita.getObservaciones(), cita.getId());
+        String observaciones = cita.getObservaciones() != null ? cita.getObservaciones() : "";
+        String sql = String.format("UPDATE citas SET paciente_id = %d, medico_id = %d, fecha_hora = '%s', estado = %d, observaciones = '%s' WHERE id = %d;", cita.getPacienteID(), cita.getMedicoID(), fechaHora, estado, observaciones, cita.getId());
         return conexion.ejecutarInstruccion(sql);
     }
 
