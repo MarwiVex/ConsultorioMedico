@@ -48,6 +48,10 @@
                 <transformer>
                   <mainClass>consultorio.Launcher</mainClass>
                 </transformer>
+                <transformer />
+                <transformer>
+                  <resource>jasperreports_extension.properties</resource>
+                </transformer>
               </transformers>
               <filters>
                 <filter>
